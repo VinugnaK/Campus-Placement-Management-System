@@ -1,0 +1,32 @@
+<div class="calendar-container">
+  <button class="back-button" (click)="backToHome()">&larr; Back</button>
+
+  <h2>Campus Placement Calendar</h2>
+
+  <!-- Weekdays header -->
+  <div class="weekdays">
+    <div *ngFor="let day of weekdays">{{ day }}</div>
+  </div>
+
+  <!-- Days grid -->
+  <div class="days">
+    <div
+      *ngFor="let day of days"
+      class="day"
+      (click)="selectDay(day)"
+    >
+      <div class="day-number">{{ day }}</div>
+      <div *ngFor="let event of eventsOnDate(day)" class="event" [ngClass]="event.type.toLowerCase()">
+        {{ event.title }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Event list for selected day -->
+  <div class="event-list" *ngIf="selectedDayEvents.length > 0">
+    <h3>Events on Selected Day:</h3>
+    <div *ngFor="let event of selectedDayEvents">
+      <p><strong>{{ event.title }}</strong> - {{ event.type }}</p>
+    </div>
+  </div>
+</div>

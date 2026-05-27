@@ -1,0 +1,112 @@
+/* Container for the calendar */
+.calendar-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 10px;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* Back button */
+.back-button {
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2980b9;
+}
+
+/* Weekdays header */
+.weekdays {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Days grid */
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Individual day box */
+.day {
+  flex: 1 0 13%;
+  min-height: 80px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.day:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-color: #3498db;
+}
+
+/* Date number */
+.day-number {
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Events inside a day */
+.event {
+  margin-top: 5px;
+  padding: 3px 5px;
+  font-size: 12px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+/* Event types */
+.event.online {
+  background-color: #27ae60;
+}
+
+.event.offline {
+  background-color: #e67e22;
+}
+
+.event.full {
+  background-color: #c0392b;
+}
+
+/* Event list panel */
+.event-list {
+  margin-top: 20px;
+  padding: 10px;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  background-color: #ecf0f1;
+}
+
+.event-list h3 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.event-list p {
+  font-size: 14px;
+  margin: 5px 0;
+}

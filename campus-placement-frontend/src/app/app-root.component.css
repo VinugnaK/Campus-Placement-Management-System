@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: #eef4ff;
+}
+
+.app-body {
+  min-height: 100vh;
+  position: relative;
+}
+
+.app-body.with-header {
+  min-height: calc(100vh - 72px);
+}
+
+.app-content {
+  min-height: 100vh;
+  min-width: 0;
+}
+
+.app-content.with-sidebar {
+  min-height: calc(100vh - 72px);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 72px 0 0 0;
+  background: rgba(15, 42, 68, 0.22);
+  z-index: 1090;
+}
+
+.sidebar-drawer {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  bottom: 0;
+  width: 270px;
+  transform: translateX(calc(-100% - 8px));
+  transition: transform 0.22s ease, visibility 0.22s ease;
+  z-index: 1100;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sidebar-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .sidebar-backdrop {
+    inset: 72px 0 0 0;
+  }
+
+  .sidebar-drawer {
+    width: min(270px, calc(100vw - 44px));
+  }
+}

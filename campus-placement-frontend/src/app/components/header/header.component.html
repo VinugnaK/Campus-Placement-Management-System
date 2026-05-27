@@ -1,0 +1,37 @@
+<header class="top-header">
+  <div class="header-left">
+    <button
+      *ngIf="showMenuButton"
+      type="button"
+      class="sidebar-toggle"
+      (click)="toggleSidebar()"
+      aria-label="Open navigation menu">
+      <span></span>
+      <span></span>
+    </button>
+    <div class="brand">Campus Placement System</div>
+  </div>
+
+  <div class="user-menu">
+    <button type="button" class="user-trigger" (click)="toggleDropdown()">
+      <span class="user-avatar" aria-hidden="true">
+        <span class="avatar-head"></span>
+        <span class="avatar-body"></span>
+      </span>
+      <span class="user-meta">
+        <span class="user-name">{{ employeeName }}</span>
+        <span class="user-role">{{ employeeRole }}</span>
+      </span>
+      <span class="menu-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <div class="dropdown" *ngIf="isOpen">
+      <button type="button" class="dropdown-item" (click)="goToProfile()">View Profile</button>
+      <button type="button" class="dropdown-item logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</header>

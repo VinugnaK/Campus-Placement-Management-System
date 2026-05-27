@@ -1,0 +1,22 @@
+<div class="dashboard-container">
+  <button class="back-button" (click)="backToHome()">&larr; Back</button>
+
+  <h2>Campus Placement Dashboard</h2>
+
+  <!-- Stats cards -->
+  <div class="stats">
+    <div *ngFor="let stat of stats" class="card">
+      <h3>{{ stat.title }}</h3>
+      <p>{{ stat.value }}</p>
+    </div>
+  </div>
+
+  <!-- Updates section -->
+  <div class="updates">
+    <h3>Recent Updates</h3>
+    <div *ngFor="let update of updates" class="update-card">
+      <p>{{ update.message }}</p>
+      <span>{{ update.date }}</span>
+    </div>
+  </div>
+</div>

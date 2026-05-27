@@ -1,0 +1,353 @@
+<div class="page"> 
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <h2>STUDENT MANAGEMENT</h2>
+  </div>
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading-bar">Loading…</div>
+
+  <!-- ERROR -->
+  <div *ngIf="errorMessage" class="error-banner">
+    {{ errorMessage }}
+    <button type="button" (click)="errorMessage = ''">✕</button>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar-card">
+
+    <!-- ✅ REMOVED EXTRA BUTTONS -->
+    <div class="toolbar-left">
+      <button class="tab active">All</button>
+    </div>
+
+    <div class="toolbar-right">
+
+      <input
+        type="text"
+        placeholder="Search by name, email, roll…"
+        [(ngModel)]="searchText"
+        class="search-input"
+      />
+
+      <select [(ngModel)]="batchFilter" class="filter-select">
+        <option value="">All Batches</option>
+        <option *ngFor="let b of batches" [value]="b">{{ b }}</option>
+      </select>
+
+      <select [(ngModel)]="genderFilter" class="filter-select">
+        <option value="">All Genders</option>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+        <option value="O">Other</option>
+      </select>
+<button class="btn import-btn" (click)="importStudents()">
+  Import
+</button>
+      <button class="btn primary" type="button" (click)="openAdd()">+ Add Student</button>
+
+    </div>
+
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-grid" *ngIf="!loading || students.length">
+
+    <div class="student-card" *ngFor="let s of filteredStudents" (click)="viewStudent(s.id!)">
+
+      <div class="student-left">
+        <div class="avatar">
+          {{ initials(s.fullName || ((s.firstName || '') + ' ' + (s.lastName || ''))) }}
+        </div>
+
+        <div class="info">
+  <h3>{{ s.fullName || ((s.firstName || '') + ' ' + (s.lastName || '')) }}</h3>
+  <p>{{ s.college?.name }}</p>
+  <p>{{ s.course?.courseName }}</p>
+        <p>Batch {{ s.batch }}</p>
+</div>
+      </div>
+
+      <div class="student-actions">
+        <button class="icon-btn" (click)="openEdit(s); $event.stopPropagation()">✎</button>
+        <button class="icon-btn delete" (click)="remove(s); $event.stopPropagation()">🗑</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- EMPTY -->
+  <p *ngIf="!loading && filteredStudents.length === 0" class="empty-state">
+    No students found.
+  </p>
+
+  <!-- BACKDROP -->
+  <div class="drawer-backdrop" *ngIf="drawerOpen" (click)="closeDrawer()"></div>
+
+  <!-- ✅ RIGHT SIDE PANEL -->
+  <div class="side-panel" *ngIf="drawerOpen">
+
+    <!-- HEADER -->
+    <div class="panel-header">
+      <button class="close-btn" (click)="closeDrawer()">←</button>
+    </div>
+      
+
+      <div class="profile">
+  <div class="avatar lg">
+    {{ initials(selectedStudent.fullName || ((selectedStudent.firstName || '') + ' ' + (selectedStudent.lastName || ''))) }}
+  </div>
+
+  <div>
+    <p>{{ selectedStudent.rollNo }} · {{ selectedStudent.batch }}</p>
+  </div>
+</div>
+
+    <!-- BODY -->
+    <div class="panel-body">
+<div class="side-top"></div>
+      <!-- VIEW -->
+      <div *ngIf="drawerMode === 'view'">
+
+  <!-- TOP PROFILE CARD -->
+  <div class="profile-card">
+
+  <div class="avatar lg">
+    {{ initials(selectedStudent.fullName || ((selectedStudent.firstName || '') + ' ' + (selectedStudent.lastName || ''))) }}
+  </div>
+
+  <div class="profile-info">
+    <h3>{{ selectedStudent.fullName }}</h3>
+    <p>{{ selectedStudent.college?.name }}</p>
+
+    <div class="tags">
+      <span class="batch">Batch {{ selectedStudent.batch }}</span>
+    </div>
+  </div>
+
+</div>
+  <!-- OVERVIEW -->
+  <div class="section">
+    <h4>Overview</h4>
+
+    <div class="info-box"><label>Email</label><span>{{ selectedStudent.email }}</span></div>
+    <div class="info-box"><label>Phone</label><span>{{ selectedStudent.phoneNumber }}</span></div>
+    <div class="info-box"><label>Alternate Email</label><span>{{ selectedStudent.alternateEmail }}</span></div>
+    <div class="info-box"><label>Alternate Phone</label><span>{{ selectedStudent.alternatePhone }}</span></div>
+    <div class="info-box"><label>Gender</label><span>{{ displayGender(selectedStudent.gender) }}</span></div>
+    <div class="info-box"><label>DOB</label><span>{{ selectedStudent.dob }}</span></div>
+    <div class="info-box"><label>Roll No</label><span>{{ selectedStudent.rollNo }}</span></div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <h4>Education</h4>
+
+    <div class="info-box"><label>Course</label><span>{{ selectedStudent.course?.courseName }}</span></div>
+    <div class="info-box"><label>Stream</label><span>{{ selectedStudent.stream?.streamName }}</span></div>
+    <div class="info-box"><label>College</label><span>{{ selectedStudent.college?.name }}</span></div>
+<div class="info-box"><label>CGPA</label><span>{{ selectedStudent.cgpa }}</span></div>
+
+    <div class="info-box"><label>10th %</label><span>{{ selectedStudent.tenthPercent }}</span></div>
+    <div class="info-box"><label>10th Year</label><span>{{ selectedStudent.tenthYearOfPassing }}</span></div>
+
+    <div class="info-box"><label>12th %</label><span>{{ selectedStudent.twelfthPercent }}</span></div>
+    <div class="info-box"><label>12th Year</label><span>{{ selectedStudent.twelfthYearOfPassing }}</span></div>
+  </div>
+
+  <!-- OTHER DETAILS -->
+  <div class="section">
+    <h4>Other Details</h4>
+
+    <div class="info-box"><label>Backlogs</label><span>{{ selectedStudent.currentBacklogs }}</span></div>
+
+    <div class="info-box">
+      <label>Resume</label>
+      <span>
+        <a *ngIf="selectedStudent.resumeLink" [href]="selectedStudent.resumeLink" target="_blank">
+          Open Resume
+        </a>
+        <span *ngIf="!selectedStudent.resumeLink">—</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="panel-actions">
+    <button class="btn primary" (click)="openEdit(selectedStudent)">Edit</button>
+    <button class="btn danger" (click)="remove(selectedStudent)">Remove</button>
+  </div>
+
+</div>
+
+      <!-- FORM -->
+     <form *ngIf="drawerMode === 'add' || drawerMode === 'edit'"
+      (ngSubmit)="save()"
+      class="form-grid"
+      novalidate>
+
+  <div class="form-card">
+
+      <label>
+        First Name *
+        <input type="text" [(ngModel)]="selectedStudent.firstName" name="firstName" />
+      </label>
+
+      <label>
+        Last Name
+        <input type="text" [(ngModel)]="selectedStudent.lastName" name="lastName" />
+      </label>
+
+      <label>
+        Full Name
+        <input type="text" [value]="(selectedStudent.firstName || '') + ' ' + (selectedStudent.lastName || '')" name="fullName" readonly />
+      </label>
+
+      <label>
+        Gender *
+        <select [(ngModel)]="selectedStudent.gender" name="gender">
+          <option value="">Select</option>
+          <option value="M">Male</option>
+          <option value="F">Female</option>
+          <option value="O">Other</option>
+        </select>
+      </label>
+
+      <label>
+        Date of Birth *
+        <input type="date" [(ngModel)]="selectedStudent.dob" name="dob" />
+      </label>
+
+      <label>
+        Email *
+        <input type="email" [(ngModel)]="selectedStudent.email" name="email" />
+      </label>
+
+      <label>
+        Alternate Email
+        <input type="email" [(ngModel)]="selectedStudent.alternateEmail" name="alternateEmail" />
+      </label>
+
+      <label>
+        Phone *
+        <input type="text" [(ngModel)]="selectedStudent.phoneNumber" name="phoneNumber" maxlength="10" />
+      </label>
+
+      <label>
+        Alternate Phone
+        <input type="text" [(ngModel)]="selectedStudent.alternatePhone" name="alternatePhone" />
+      </label>
+      <label>
+        College *
+        <select [(ngModel)]="selectedCollegeId" name="college" (ngModelChange)="onCollegeChange()">
+          <option [ngValue]="null">Select College</option>
+          <option *ngFor="let c of colleges" [ngValue]="c.id">
+            {{ c.name }} ({{ c.location }}) - Tier {{ tierLabel(c.tier) }}
+          </option>
+        </select>
+      </label>
+
+      
+
+      <label>
+        Batch *
+        <input type="text" [(ngModel)]="selectedStudent.batch" name="batch" />
+      </label>
+      <label>
+        Course *
+        <select [(ngModel)]="selectedCourseId" name="course" (ngModelChange)="onCourseChange()">
+          <option [ngValue]="null">Select Course</option>
+          <option *ngFor="let c of courses" [ngValue]="c.id">
+            {{ c.courseName }}
+          </option>
+        </select>
+      </label>
+
+      <label>
+        Stream *
+        <select [(ngModel)]="selectedStreamId" name="stream" (ngModelChange)="onStreamChange()">
+          <option [ngValue]="null">Select Stream</option>
+          <option *ngFor="let s of streams" [ngValue]="s.id">
+            {{ s.streamName }}
+          </option>
+        </select>
+      </label>
+      <label>
+        Roll No *
+        <input type="number" [(ngModel)]="selectedStudent.rollNo" name="rollNo" />
+      </label>
+
+      <label>
+        CGPA *
+        <input type="number" step="0.1" min="0" max="10" [(ngModel)]="selectedStudent.cgpa" name="cgpa" (ngModelChange)="onEligibilityChange()" />
+      </label>
+
+      <label>
+        Current Backlogs
+        <input type="number" [(ngModel)]="selectedStudent.currentBacklogs" name="currentBacklogs" (ngModelChange)="onEligibilityChange()" />
+      </label>
+
+      <label>
+        10th Percent *
+        <input type="number" [(ngModel)]="selectedStudent.tenthPercent" name="tenthPercent" (ngModelChange)="onEligibilityChange()" />
+      </label>
+
+      <label>
+        10th Year of Passing *
+        <input type="number" [(ngModel)]="selectedStudent.tenthYearOfPassing" name="tenthYearOfPassing" />
+      </label>
+
+      <label>
+        12th Percent *
+        <input type="number" [(ngModel)]="selectedStudent.twelfthPercent" name="twelfthPercent" (ngModelChange)="onEligibilityChange()" />
+      </label>
+
+      <label>
+        12th Year of Passing *
+        <input type="number" [(ngModel)]="selectedStudent.twelfthYearOfPassing" name="twelfthYearOfPassing" />
+      </label>
+
+      <label>
+        Resume Link *
+        <input type="url" [(ngModel)]="selectedStudent.resumeLink" name="resumeLink" />
+      </label>
+<label>
+  Job *
+  <select [(ngModel)]="selectedJobId" name="jobId">
+    <option [ngValue]="null">Select Job</option>
+    <option *ngFor="let j of eligibleNonAmbiguousJobs" [ngValue]="j.id">
+      {{ j.jobRole }} (Tier {{ j.tier }}) - 10th {{ j.tenthCutOffPercentage || 0 }}%, 12th {{ j.twelfthCutOffPercentage || 0 }}%, CGPA {{ j.cgpaCutoff || 0 }}, Backlogs {{ j.backlogsEligibility || 0 }}
+    </option>
+  </select>
+
+  <small
+    *ngIf="eligibilityMessage"
+    class="job-message"
+  >
+    {{ eligibilityMessage }}
+  </small>
+</label>
+
+      
+
+        </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn primary" [disabled]="saving">
+      {{ saving ? 'Saving...' : 'Save' }}
+    </button>
+
+    <button type="button" class="btn cancel" (click)="closeDrawer()">
+      Cancel
+    </button>
+  </div>
+
+</form>
+
+    </div>
+
+  </div>
+
+</div>

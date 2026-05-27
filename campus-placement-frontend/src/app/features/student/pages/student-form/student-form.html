@@ -1,0 +1,210 @@
+<div class="form-page">
+  <div class="panel">
+
+    <div class="panel-header">
+      <div class="title">{{ mode === 'add' ? 'ADD NEW STUDENT' : 'EDIT STUDENT' }}</div>
+    </div>
+
+    <div class="state" *ngIf="loading">Loading...</div>
+    <div class="state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+
+      <!-- NAME -->
+      <div class="row two">
+        <div class="field">
+          <label>First Name *</label>
+          <input type="text" formControlName="firstName" placeholder="First name" />
+          <small class="err" *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid">
+            First name is required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" formControlName="lastName" placeholder="Last name" />
+        </div>
+      </div>
+
+      <!-- GENDER + ROLL -->
+      <div class="row two">
+        <div class="field">
+          <label>Gender *</label>
+          <input type="text" formControlName="gender" placeholder="M/F/Other" />
+          <small class="err" *ngIf="form.get('gender')?.touched && form.get('gender')?.invalid">
+            Gender is required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Roll No *</label>
+          <input type="number" formControlName="rollNo" placeholder="e.g. 14" />
+          <small class="err" *ngIf="form.get('rollNo')?.touched && form.get('rollNo')?.invalid">
+            Roll no is required
+          </small>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="row two">
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" formControlName="email" placeholder="email@example.com" />
+          <small class="err" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+            Enter valid email
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Phone No *</label>
+          <input type="text" formControlName="phoneNumber" placeholder="Phone number" />
+          <small class="err" *ngIf="form.get('phoneNumber')?.touched && form.get('phoneNumber')?.invalid">
+            Enter valid 10-digit phone number
+          </small>
+        </div>
+      </div>
+
+      <!-- REQUIRED RELATION IDS -->
+      <div class="row">
+        <div class="field">
+          <label>College ID *</label>
+          <input type="number" formControlName="collegeId" placeholder="e.g. 1" />
+          <small class="err" *ngIf="form.get('collegeId')?.touched && form.get('collegeId')?.invalid">
+            College ID required
+          </small>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Stream ID *</label>
+          <input type="number" formControlName="streamId" placeholder="e.g. 1" />
+          <small class="err" *ngIf="form.get('streamId')?.touched && form.get('streamId')?.invalid">
+            Stream ID required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Course ID *</label>
+          <input type="number" formControlName="courseId" placeholder="e.g. 1" />
+          <small class="err" *ngIf="form.get('courseId')?.touched && form.get('courseId')?.invalid">
+            Course ID required
+          </small>
+        </div>
+      </div>
+
+      <!-- BATCH + DOB -->
+      <div class="row two">
+        <div class="field">
+          <label>Batch *</label>
+          <input type="text" formControlName="batch" placeholder="2023-27" />
+          <small class="err" *ngIf="form.get('batch')?.touched && form.get('batch')?.invalid">
+            Batch is required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>DOB *</label>
+          <input type="date" formControlName="dob" />
+          <small class="err" *ngIf="form.get('dob')?.touched && form.get('dob')?.invalid">
+            DOB is required
+          </small>
+        </div>
+      </div>
+
+      <!-- CGPA + RESUME -->
+      <div class="row two">
+        <div class="field">
+          <label>CGPA *</label>
+          <input type="number" step="0.1" formControlName="cgpa" placeholder="e.g. 9.2" />
+          <small class="err" *ngIf="form.get('cgpa')?.touched && form.get('cgpa')?.invalid">
+            CGPA is required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Resume Link *</label>
+          <input type="text" formControlName="resumeLink" placeholder="https://..." />
+          <small class="err" *ngIf="form.get('resumeLink')?.touched && form.get('resumeLink')?.invalid">
+            Resume link is required
+          </small>
+        </div>
+      </div>
+
+      <!-- 10th / 12th (REQUIRED) -->
+      <div class="row two">
+        <div class="field">
+          <label>10th Passing Year *</label>
+          <input type="number" formControlName="tenthYearOfPassing" placeholder="e.g. 2022" />
+          <small class="err" *ngIf="form.get('tenthYearOfPassing')?.touched && form.get('tenthYearOfPassing')?.invalid">
+            10th year required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>12th Passing Year *</label>
+          <input type="number" formControlName="twelfthYearOfPassing" placeholder="e.g. 2024" />
+          <small class="err" *ngIf="form.get('twelfthYearOfPassing')?.touched && form.get('twelfthYearOfPassing')?.invalid">
+            12th year required
+          </small>
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>10th % *</label>
+          <input type="number" step="0.1" formControlName="tenthPercent" placeholder="e.g. 92" />
+          <small class="err" *ngIf="form.get('tenthPercent')?.touched && form.get('tenthPercent')?.invalid">
+            10th % required
+          </small>
+        </div>
+
+        <div class="field">
+          <label>12th % *</label>
+          <input type="number" step="0.1" formControlName="twelfthPercent" placeholder="e.g. 88" />
+          <small class="err" *ngIf="form.get('twelfthPercent')?.touched && form.get('twelfthPercent')?.invalid">
+            12th % required
+          </small>
+        </div>
+      </div>
+
+      <!-- OPTIONAL -->
+      <div class="row two">
+        <div class="field">
+          <label>Current Backlogs</label>
+          <input type="number" formControlName="currentBacklogs" placeholder="0" />
+        </div>
+
+        <div class="field">
+          <label>Drive Job ID</label>
+          <input type="number" formControlName="driveJobId" placeholder="optional" />
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Alternate Email</label>
+          <input type="email" formControlName="alternateEmail" placeholder="alt email" />
+          <small class="err" *ngIf="form.get('alternateEmail')?.touched && form.get('alternateEmail')?.invalid">
+            Enter valid email
+          </small>
+        </div>
+
+        <div class="field">
+          <label>Alternate Phone</label>
+          <input type="text" formControlName="alternatePhone" placeholder="alt phone" />
+          <small class="err" *ngIf="form.get('alternatePhone')?.touched && form.get('alternatePhone')?.invalid">
+            Enter valid 10-digit phone number
+          </small>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn cancel" (click)="cancel()">Cancel</button>
+        <button type="submit" class="btn confirm">{{ mode === 'add' ? 'Confirm' : 'Save' }}</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

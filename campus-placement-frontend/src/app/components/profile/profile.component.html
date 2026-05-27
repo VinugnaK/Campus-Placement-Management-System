@@ -1,0 +1,150 @@
+<section class="profile-page">
+  <div class="profile-card">
+    <div class="profile-badge">{{ userName.charAt(0) || 'U' }}</div>
+
+    <div class="profile-copy">
+      <p class="eyebrow">Logged-in user</p>
+      <h1>{{ userName }}</h1>
+      <p class="role">{{ userRole }}</p>
+    </div>
+
+    <div class="profile-grid">
+      <div class="profile-item">
+        <span class="label">Name</span>
+        <span class="value">{{ userName }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Status</span>
+        <span class="value">{{ userRole }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Email</span>
+        <span class="value">{{ user?.email || '-' }}</span>
+      </div>
+
+      <div class="profile-item">
+        <span class="label">Employee ID</span>
+        <span class="value">{{ user?.id || '-' }}</span>
+      </div>
+    </div>
+
+    <section class="password-card">
+      <div class="password-header">
+        <div>
+          
+          <h2>Reset Password</h2>
+        </div>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          [disabled]="savingPassword"
+          (click)="toggleResetPassword()"
+        >
+          {{ resetOpen ? 'Cancel' : 'Change Password' }}
+        </button>
+      </div>
+
+      <p class="password-copy">
+        Use your current password to set a new one for this account.
+      </p>
+
+      <div *ngIf="passwordError" class="message error">{{ passwordError }}</div>
+      <div *ngIf="passwordSuccess" class="message success">{{ passwordSuccess }}</div>
+
+      <div *ngIf="resetOpen" class="password-form">
+        <div *ngIf="savingPassword" class="saving-banner" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Updating password. Please wait...</span>
+        </div>
+
+        <label class="field">
+          <span class="label">Current Password</span>
+          <div class="password-input">
+            <input
+              type="password"
+              [(ngModel)]="passwordForm.oldPassword"
+              name="oldPassword"
+              [disabled]="savingPassword"
+              placeholder="Enter current password"
+            />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="label">New Password</span>
+          <div class="password-input">
+            <input
+              type="password"
+              [(ngModel)]="passwordForm.newPassword"
+              name="newPassword"
+              [disabled]="savingPassword"
+              placeholder="Enter new password"
+            />
+          </div>
+          <div class="password-rules">
+            <div class="rule" [class.valid]="passwordChecks.minLength">
+              <span class="rule-icon">{{ passwordChecks.minLength ? '✓' : '•' }}</span>
+              <span>At least 8 characters</span>
+            </div>
+            <div class="rule" [class.valid]="passwordChecks.uppercase">
+              <span class="rule-icon">{{ passwordChecks.uppercase ? '✓' : '•' }}</span>
+              <span>At least 1 uppercase letter</span>
+            </div>
+            <div class="rule" [class.valid]="passwordChecks.lowercase">
+              <span class="rule-icon">{{ passwordChecks.lowercase ? '✓' : '•' }}</span>
+              <span>At least 1 lowercase letter</span>
+            </div>
+            <div class="rule" [class.valid]="passwordChecks.number">
+              <span class="rule-icon">{{ passwordChecks.number ? '✓' : '•' }}</span>
+              <span>At least 1 number</span>
+            </div>
+            <div class="rule" [class.valid]="passwordChecks.special">
+              <span class="rule-icon">{{ passwordChecks.special ? '✓' : '•' }}</span>
+              <span>At least 1 special character</span>
+            </div>
+            <div class="rule" [class.valid]="passwordChecks.noSpaces">
+              <span class="rule-icon">{{ passwordChecks.noSpaces ? '✓' : '•' }}</span>
+              <span>No spaces</span>
+            </div>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="label">Confirm New Password</span>
+          <div class="password-input">
+            <input
+              type="password"
+              [(ngModel)]="passwordForm.confirmPassword"
+              name="confirmPassword"
+              [disabled]="savingPassword"
+              placeholder="Re-enter new password"
+            />
+          </div>
+          <div
+            *ngIf="passwordForm.confirmPassword"
+            class="rule"
+            [class.valid]="doPasswordsMatch"
+          >
+            <span class="rule-icon">{{ doPasswordsMatch ? '✓' : '•' }}</span>
+            <span>{{ doPasswordsMatch ? 'Passwords match' : 'Passwords do not match' }}</span>
+          </div>
+        </label>
+
+        <button
+          type="button"
+          class="back-btn action-btn"
+          [disabled]="!canSubmitPasswordChange"
+          (click)="changePassword()"
+        >
+          <span *ngIf="savingPassword" class="spinner button-spinner" aria-hidden="true"></span>
+          <span>{{ savingPassword ? 'Updating password...' : 'Update Password' }}</span>
+        </button>
+      </div>
+    </section>
+
+    <button type="button" class="back-btn" (click)="goBack()">Back to Dashboard</button>
+  </div>
+</section>

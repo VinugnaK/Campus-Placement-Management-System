@@ -1,0 +1,7427 @@
+
+
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:9090",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/tiertotalround/{id}": {
+      "get": {
+        "tags": [
+          "tier-total-round-controller"
+        ],
+        "operationId": "getById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierTotalRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "tier-total-round-controller"
+        ],
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierTotalRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierTotalRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tier-total-round-controller"
+        ],
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    
+    "/tierrounds/{id}": {
+      "get": {
+        "tags": [
+          "tier-round-controller"
+        ],
+        "operationId": "getById_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "tier-round-controller"
+        ],
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tier-round-controller"
+        ],
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/tier/{id}": {
+      "get": {
+        "tags": [
+          "tier-controller"
+        ],
+        "operationId": "getById_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tier"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "tier-controller"
+        ],
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Tier"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tier"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tier-controller"
+        ],
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/student-drive-jobs/{id}": {
+      "get": {
+        "tags": [
+          "student-drive-job-controller"
+        ],
+        "operationId": "getById_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDriveJob"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "student-drive-job-controller"
+        ],
+        "operationId": "update_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentDriveJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDriveJob"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "student-drive-job-controller"
+        ],
+        "operationId": "delete_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+	"/streams/{id}": {
+		      "get": {
+		        "tags": [
+		          "stream-controller"
+		        ],
+		        "operationId": "findStreamInformation",
+		        "parameters": [
+		          {
+		            "name": "id",
+		            "in": "path",
+		            "required": true,
+		            "schema": {
+		              "type": "integer",
+		              "format": "int32"
+		            }
+		          }
+		        ],
+		        "responses": {
+		          "200": {
+		            "description": "Stream details retrieved successfully",
+		            "content": {
+		              "application/json": {
+		                "schema": {
+		                  "$ref": "#/components/schemas/Stream"
+		                }
+		              }
+		            }
+		          }
+		        }
+		      },
+		      "put": {
+		        "tags": [
+		          "stream-controller"
+		        ],
+		        "operationId": "updateStreamDetails",
+		        "parameters": [
+		          {
+		            "name": "id",
+		            "in": "path",
+		            "required": true,
+		            "schema": {
+		              "type": "integer",
+		              "format": "int32"
+		            }
+		          }
+		        ],
+		        "requestBody": {
+		          "content": {
+		            "application/json": {
+		              "schema": {
+		                "$ref": "#/components/schemas/Stream"
+		              }
+		            }
+		          },
+		          "required": true
+		        },
+		        "responses": {
+		          "200": {
+		            "description": "Stream updated successfully",
+		            "content": {
+		              "application/json": {
+		                "schema": {
+		                  "$ref": "#/components/schemas/Stream"
+		                }
+		              }
+		            }
+		          }
+		        }
+		      },
+		      "delete": {
+		        "tags": [
+		          "stream-controller"
+		        ],
+		        "operationId": "removeStreamById",
+		        "parameters": [
+		          {
+		            "name": "id",
+		            "in": "path",
+		            "required": true,
+		            "schema": {
+		              "type": "integer",
+		              "format": "int32"
+		            }
+		          }
+		        ],
+		        "responses": {
+		          "200": {
+		            "description": "Stream record deleted successfully"
+		          }
+		        }
+		      }
+		    },
+    "/slots/{id}": {
+      "get": {
+        "tags": [
+          "slot-controller"
+        ],
+        "operationId": "getSlotById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "slot-controller"
+        ],
+        "operationId": "updateSlot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "slot-controller"
+        ],
+        "operationId": "deleteSlot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slot-drive-days/{id}": {
+      "get": {
+        "tags": [
+          "slot-drive-day-controller"
+        ],
+        "operationId": "getById_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotDriveDay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "slot-drive-day-controller"
+        ],
+        "operationId": "update_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlotDriveDay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotDriveDay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "slot-drive-day-controller"
+        ],
+        "operationId": "delete_6",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+ "/panelist-drive/{id}": {
+      "get": {
+        "tags": [
+          "panelist-drive-controller"
+        ],
+        "operationId": "getById_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistDrive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "panelist-drive-controller"
+        ],
+        "operationId": "update_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelistDrive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistDrive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "panelist-drive-controller"
+        ],
+        "operationId": "delete_8",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/panelist-availability/{id}": {
+      "get": {
+        "tags": [
+          "panelist-availability-controller"
+        ],
+        "operationId": "getById_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistAvailability"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "panelist-availability-controller"
+        ],
+        "operationId": "update_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelistAvailability"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistAvailability"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "panelist-availability-controller"
+        ],
+        "operationId": "delete_9",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/onlineslots/{id}": {
+      "get": {
+        "tags": [
+          "online-slot-controller"
+        ],
+        "operationId": "getById_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnlineSlot"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "online-slot-controller"
+        ],
+        "operationId": "update_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnlineSlot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnlineSlot"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "online-slot-controller"
+        ],
+        "operationId": "delete_10",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/job/{id}": {
+		      "get": {
+		        "tags": ["job-controller"],
+		        "operationId": "findJobInformation",
+		        "parameters": [
+		          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }
+		        ],
+		        "responses": {
+		          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } } }
+		        }
+		      },
+		      "put": {
+		        "tags": ["job-controller"],
+		        "operationId": "updateJobDetails",
+		        "parameters": [
+		          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }
+		        ],
+		        "requestBody": {
+		          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } },
+		          "required": true
+		        },
+		        "responses": {
+		          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } } }
+		        }
+		      },
+		      "delete": {
+		        "tags": ["job-controller"],
+		        "operationId": "removeJobById",
+		        "parameters": [
+		          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }
+		        ],
+		        "responses": {
+		          "204": { "description": "No Content" }
+		        }
+		      }
+		    },
+    "/interviewstatus/{id}": {
+      "get": {
+        "tags": [
+          "interview-status-controller"
+        ],
+        "operationId": "getById_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "interview-status-controller"
+        ],
+        "operationId": "update_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "interview-status-controller"
+        ],
+        "operationId": "delete_12",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/interviews/{id}": {
+      "get": {
+        "tags": [
+          "interview-controller"
+        ],
+        "operationId": "getById_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "interview-controller"
+        ],
+        "operationId": "update_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "interview-controller"
+        ],
+        "operationId": "delete_13",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/interview-rounds/{id}": {
+      "get": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "getById_14",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewRounds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "update_14",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewRounds"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewRounds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "delete_14",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/empstatus/{id}": {
+      "get": {
+        "tags": [
+          "employee-status-controller"
+        ],
+        "operationId": "getStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "employee-status-controller"
+        ],
+        "operationId": "updateStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "employee-status-controller"
+        ],
+        "operationId": "deleteStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    
+    "/drivetype/{id}": {
+      "get": {
+        "tags": [
+          "drive-type-controller"
+        ],
+        "operationId": "getById_15",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveType"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drive-type-controller"
+        ],
+        "operationId": "update_15",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveType"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drive-type-controller"
+        ],
+        "operationId": "delete_15",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/drivejobs/{id}": {
+      "get": {
+        "tags": [
+          "drive-job-controller"
+        ],
+        "operationId": "getById_16",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveJob"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drive-job-controller"
+        ],
+        "operationId": "update_16",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveJob"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drive-job-controller"
+        ],
+        "operationId": "delete_16",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/drive/{id}": {
+      "get": {
+        "tags": [
+          "drive-controller"
+        ],
+        "operationId": "getDriveById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drive-controller"
+        ],
+        "operationId": "updateDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Drive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drive-controller"
+        ],
+        "operationId": "deleteDrive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/drive-status/{id}": {
+      "get": {
+        "tags": [
+          "drive-status-controller"
+        ],
+        "operationId": "getDriveStatusById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drive-status-controller"
+        ],
+        "operationId": "updateDriveStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveStatus"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drive-status-controller"
+        ],
+        "operationId": "deleteDriveStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/drive-days/{id}": {
+      "get": {
+        "tags": [
+          "drive-day-controller"
+        ],
+        "operationId": "getById_17",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveDay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "drive-day-controller"
+        ],
+        "operationId": "update_17",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "driveId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveDay"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "drive-day-controller"
+        ],
+        "operationId": "delete_17",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+	"/courses/{id}": {
+	      "get": {
+	        "tags": [
+	          "course-controller"
+	        ],
+	        "operationId": "findCourseInformation",
+	        "parameters": [
+	          {
+	            "name": "id",
+	            "in": "path",
+	            "required": true,
+	            "schema": {
+	              "type": "integer",
+	              "format": "int32"
+	            }
+	          }
+	        ],
+	        "responses": {
+	          "200": {
+	            "description": "Course details retrieved successfully",
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "$ref": "#/components/schemas/Course"
+	                }
+	              }
+	            }
+	          }
+	        }
+	      },
+	      "put": {
+	        "tags": [
+	          "course-controller"
+	        ],
+	        "operationId": "updateCourseDetails",
+	        "parameters": [
+	          {
+	            "name": "id",
+	            "in": "path",
+	            "required": true,
+	            "schema": {
+	              "type": "integer",
+	              "format": "int32"
+	            }
+	          }
+	        ],
+	        "requestBody": {
+	          "content": {
+	            "application/json": {
+	              "schema": {
+	                "$ref": "#/components/schemas/Course"
+	              }
+	            }
+	          },
+	          "required": true
+	        },
+	        "responses": {
+	          "200": {
+	            "description": "Course updated successfully",
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "$ref": "#/components/schemas/Course"
+	                }
+	              }
+	            }
+	          }
+	        }
+	      },
+	      "delete": {
+	        "tags": [
+	          "course-controller"
+	        ],
+	        "operationId": "removeCourseById",
+	        "parameters": [
+	          {
+	            "name": "id",
+	            "in": "path",
+	            "required": true,
+	            "schema": {
+	              "type": "integer",
+	              "format": "int32"
+	            }
+	          }
+	        ],
+	        "responses": {
+	          "200": {
+	            "description": "Course deleted successfully"
+	          }
+	        }
+	      }
+	    },
+	"/colleges/{id}": {
+	     "get": {
+	       "tags": [
+	         "college-controller"
+	       ],
+	      "operationId": "getCollegeProfile",
+	       "parameters": [
+	         {
+	           "name": "id",
+	           "in": "path",
+	           "required": true,
+	           "schema": {
+	             "type": "integer",
+	             "format": "int32"
+	           }
+	         }
+	       ],
+	       "responses": {
+	         "200": {
+	           "description": "OK",
+	           "content": {
+	          "application/json": {
+	               "schema": {
+	                 "$ref": "#/components/schemas/College"
+	               }
+	             }
+	           }
+	         }
+	       }
+	     },
+	     "put": {
+	       "tags": [
+	         "college-controller"
+	       ],
+	       "operationId": "updateCollegeDetails",
+	       "parameters": [
+	         {
+	           "name": "id",
+	           "in": "path",
+	           "required": true,
+	           "schema": {
+	             "type": "integer",
+	             "format": "int32"
+	           }
+	         }
+	       ],
+	       "requestBody": {
+	         "content": {
+	           "application/json": {
+	             "schema": {
+	               "$ref": "#/components/schemas/College"
+	             }
+	           }
+	         },
+	         "required": true
+	       },
+	       "responses": {
+	         "200": {
+	           "description": "OK",
+	           "content": {
+	               "application/json": {
+	               "schema": {
+	                 "$ref": "#/components/schemas/College"
+	               }
+	             }
+	           }
+	         }
+	       }
+	     },
+	     "delete": {
+	       "tags": [
+	         "college-controller"
+	       ],
+	     "operationId": "offboardCollege",
+	       "parameters": [
+	         {
+	           "name": "id",
+	           "in": "path",
+	           "required": true,
+	           "schema": {
+	             "type": "integer",
+	             "format": "int32"
+	           }
+	         }
+	       ],
+	       "responses": {
+	         "200": {
+	           "description": "OK"
+	         }
+	       }
+	     }
+	   },
+    "/collegedrives/{id}": {
+      "get": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "getById_20",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollegeDrive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "update_20",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollegeDrive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollegeDrive"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "delete_20",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/DetailedRounds/{id}": {
+      "get": {
+        "tags": [
+          "detailed-round-controller"
+        ],
+        "operationId": "getRoundById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailedRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "detailed-round-controller"
+        ],
+        "operationId": "updateRound",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetailedRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailedRound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "detailed-round-controller"
+        ],
+        "operationId": "deleteRound",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/tiertotalround": {
+      "get": {
+        "tags": [
+          "tier-total-round-controller"
+        ],
+        "operationId": "getAll",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TierTotalRound"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tier-total-round-controller"
+        ],
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierTotalRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierTotalRound"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tierrounds": {
+      "get": {
+        "tags": [
+          "tier-round-controller"
+        ],
+        "operationId": "getAll_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TierRound"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tier-round-controller"
+        ],
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierRound"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tier": {
+      "get": {
+        "tags": [
+          "tier-controller"
+        ],
+        "operationId": "getAll_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Tier"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tier-controller"
+        ],
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Tier"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tier"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/students": {
+	    "get": {
+	      "tags": ["student-controller"],
+	      "summary": "Fetch list for dashboard cards",
+	      "operationId": "getStudentList",
+	      "responses": {
+	        "200": {
+	          "description": "OK",
+	          "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Student" } } } }
+	        }
+	      }
+	    },
+	    "post": {
+	      "tags": ["student-controller"],
+	      "summary": "Register new student from side drawer",
+	      "operationId": "registerStudentt",
+	      "requestBody": {
+	        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Student" } } },
+	        "required": true
+	      },
+	      "responses": {
+	        "200": {
+	          "description": "OK",
+	          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Student" } } }
+	        }
+	      }
+	    }
+	  },
+	  "/students/search": {
+	    "get": {
+	      "tags": ["student-controller"],
+	      "summary": "Search students with filters",
+	      "operationId": "searchStudents",
+	      "parameters": [
+	        { "name": "query", "in": "query", "required": false, "schema": { "type": "string" } },
+	        { "name": "batch", "in": "query", "required": false, "schema": { "type": "string" } },
+	        { "name": "gender", "in": "query", "required": false, "schema": { "type": "string" } }
+	      ],
+	      "responses": {
+	        "200": {
+	          "description": "OK",
+	          "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Student" } } } }
+	        }
+	      }
+	    }
+	  },
+	  "/students/{id}": {
+	    "get": {
+	      "tags": ["student-controller"],
+	      "operationId": "getStudentProfile",
+	      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }],
+	      "responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "$ref": "#/components/schemas/Student" } } } } }
+	    },
+	    "put": {
+	      "tags": ["student-controller"],
+	      "operationId": "updateStudentProfile",
+	      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }],
+	      "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Student" } } }, "required": true },
+	      "responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "$ref": "#/components/schemas/Student" } } } } }
+	    },
+	    "delete": {
+	      "tags": ["student-controller"],
+	      "operationId": "removeStudent",
+	      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }],
+	      "responses": { "200": { "description": "OK" } }
+	    }
+	  },
+    "/student-drive-jobs": {
+      "get": {
+        "tags": [
+          "student-drive-job-controller"
+        ],
+        "operationId": "getAll_4",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StudentDriveJob"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "student-drive-job-controller"
+        ],
+        "operationId": "create_4",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentDriveJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentDriveJob"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/streams": {
+	      "get": {
+	        "tags": [
+	          "stream-controller"
+	        ],
+	        "operationId": "fetchAllStreamDetails", 
+	        "responses": {
+	          "200": {
+	            "description": "Successfully retrieved list of all academic streams",
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "type": "array",
+	                  "items": {
+	                    "$ref": "#/components/schemas/Stream"
+	                  }
+	                }
+	              }
+	            }
+	          }
+	        }
+	      },
+	      "post": {
+	        "tags": [
+	          "stream-controller"
+	        ],
+	        "operationId": "registerNewStream",
+	        "requestBody": {
+	          "content": {
+	            "application/json": {
+	              "schema": {
+	                "$ref": "#/components/schemas/Stream"
+	              }
+	            }
+	          },
+	          "required": true
+	        },
+	        "responses": {
+	          "201": {
+	            "description": "New stream created successfully",
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "$ref": "#/components/schemas/Stream"
+	                }
+	              }
+	            }
+	          }
+	        }
+	      }
+	    },
+    "/slots": {
+      "get": {
+        "tags": [
+          "slot-controller"
+        ],
+        "operationId": "getAllSlots",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Slot"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "slot-controller"
+        ],
+        "operationId": "createSlot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Slot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/slot-drive-days": {
+      "get": {
+        "tags": [
+          "slot-drive-day-controller"
+        ],
+        "operationId": "getAll_6",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SlotDriveDay"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "slot-drive-day-controller"
+        ],
+        "operationId": "create_6",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SlotDriveDay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlotDriveDay"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/placementofficers": {
+	      "get": {
+	        "tags": ["placement-officer-controller"],
+	        "summary": "Scenario 1 & 2: Get all or filter by college",
+	        "operationId": "listAllOfficers",
+	        "parameters": [
+	          {
+	            "name": "collegename",
+	            "in": "query",
+	            "required": false,
+	            "schema": { "type": "string" }
+	          }
+	        ],
+	        "responses": {
+	          "200": {
+	            "description": "OK",
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "type": "array",
+	                  "items": { "$ref": "#/components/schemas/PlacementOfficer" }
+	                }
+	              }
+	            }
+	          }
+	        }
+	      },
+	      "post": {
+	        "tags": ["placement-officer-controller"],
+	        "operationId": "assignPlacementOfficer",
+	        "requestBody": {
+	          "required": true,
+	          "content": {
+	            "application/json": {
+	              "schema": { "$ref": "#/components/schemas/PlacementOfficer" }
+	            }
+	          }
+	        },
+	        "responses": {
+	          "200": {
+	            "description": "OK",
+	            "content": {
+	              "application/json": {
+	                "schema": { "$ref": "#/components/schemas/PlacementOfficer" }
+	              }
+	            }
+	          }
+	        }
+	      }
+	    },
+		"/placementofficers/{id}": {
+		  "get": {
+		    "tags": ["placement-officer-controller"],
+		    "summary": "Get Single Officer Profile",
+		    "operationId": "getOfficerProfile",
+		    "parameters": [
+		      {
+		        "name": "id",
+		        "in": "path",
+		        "required": true,
+		        "schema": { "type": "integer", "format": "int32" }
+		      }
+		    ],
+		    "responses": {
+		      "200": {
+		        "description": "OK",
+		        "content": {
+		          "application/json": {
+		            "schema": { "$ref": "#/components/schemas/PlacementOfficer" }
+		          }
+		        }
+		      }
+		    }
+		  },
+		  "put": {
+		    "tags": ["placement-officer-controller"],
+		    "summary": "Scenario 3: Update",
+		    "operationId": "updateOfficerContact",
+		    "parameters": [
+		      {
+		        "name": "id",
+		        "in": "path",
+		        "required": true,
+		        "schema": { "type": "integer", "format": "int32" }
+		      }
+		    ],
+		    "requestBody": {
+		      "required": true,
+		      "content": {
+		        "application/json": {
+		          "schema": { "$ref": "#/components/schemas/PlacementOfficer" }
+		        }
+		      }
+		    },
+		    "responses": {
+		      "200": {
+		        "description": "OK",
+		        "content": {
+		          "application/json": {
+		            "schema": { "$ref": "#/components/schemas/PlacementOfficer" }
+		          }
+		        }
+		      }
+		    }
+		  },
+		  "delete": {
+		    "tags": ["placement-officer-controller"],
+		    "summary": "Scenario 4: Delete",
+		    "operationId": "removeOfficerRecord",
+		    "parameters": [
+		      {
+		        "name": "id",
+		        "in": "path",
+		        "required": true,
+		        "schema": { "type": "integer", "format": "int32" }
+		      }
+		    ],
+		    "responses": {
+		      "200": { "description": "Deleted" }
+		    }
+		  }
+		},
+    "/panelist-drive": {
+      "get": {
+        "tags": [
+          "panelist-drive-controller"
+        ],
+        "operationId": "getAll_8",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PanelistDrive"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "panelist-drive-controller"
+        ],
+        "operationId": "create_8",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelistDrive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistDrive"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panelist-availability": {
+      "get": {
+        "tags": [
+          "panelist-availability-controller"
+        ],
+        "operationId": "getAll_9",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PanelistAvailability"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "panelist-availability-controller"
+        ],
+        "operationId": "create_9",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelistAvailability"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelistAvailability"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/onlineslots": {
+      "get": {
+        "tags": [
+          "online-slot-controller"
+        ],
+        "operationId": "getAll_10",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OnlineSlot"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "online-slot-controller"
+        ],
+        "operationId": "create_10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnlineSlot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnlineSlot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/job": {
+		      "get": {
+		        "tags": ["job-controller"],
+		        "operationId": "fetchAllJobDetails",
+		        "parameters": [
+		          {
+		            "name": "search",
+		            "in": "query",
+		            "description": "Search by job role (e.g., Software)",
+		            "required": false,
+		            "schema": { "type": "string" }
+		          },
+		          {
+		            "name": "tierId",
+		            "in": "query",
+		            "description": "Filter by Tier ID",
+		            "required": false,
+		            "schema": { "type": "integer" }
+		          }
+		        ],
+		        "responses": {
+		          "200": {
+		            "description": "OK",
+		            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Job" } } } }
+		          }
+		        }
+		      },
+		      "post": {
+		        "tags": ["job-controller"],
+		        "operationId": "registerNewJob",
+		        "requestBody": {
+		          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } },
+		          "required": true
+		        },
+		        "responses": {
+		          "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } } }
+		        }
+		      }
+		    },
+    "/interviewstatus": {
+      "get": {
+        "tags": [
+          "interview-status-controller"
+        ],
+        "operationId": "getAll_12",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interview-status-controller"
+        ],
+        "operationId": "create_12",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews": {
+      "get": {
+        "tags": [
+          "interview-controller"
+        ],
+        "operationId": "getAll_13",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Interview"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interview-controller"
+        ],
+        "operationId": "create_13",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interview-rounds": {
+      "get": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "getAll_14",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewRounds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "create_14",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewRounds"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewRounds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/empstatus": {
+      "get": {
+        "tags": [
+          "employee-status-controller"
+        ],
+        "operationId": "getAllStatuses",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EmployeeStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "employee-status-controller"
+        ],
+        "operationId": "createStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/employees": {
+		    "get": {
+		      "tags": ["employee-controller"],
+		      "summary": "Get all employees and dashboard statistics",
+		      "operationId": "getAllEmployees",
+		      "parameters": [
+		        {
+		          "name": "search",
+		          "in": "query",
+		          "required": false,
+		          "schema": { "type": "string" }
+		        },
+		        {
+		          "name": "sortBy",
+		          "in": "query",
+		          "required": false,
+		          "schema": {
+		            "type": "string",
+		            "enum": ["name", "pannelistType", "level", "bu", "designation"]
+		          }
+		        }
+		      ],
+		      "responses": {
+		        "200": {
+		          "description": "OK",
+		          "content": {
+		            "application/json": {
+		              "schema": { "$ref": "#/components/schemas/DashboardResponse" }
+		            }
+		          }
+		        }
+		      }
+		    },
+		    "post": {
+		      "tags": ["employee-controller"],
+		      "summary": "Add a new employee",
+		      "operationId": "addEmployee",
+		      "requestBody": {
+		        "required": true,
+		        "content": {
+		          "application/json": {
+		            "schema": { "$ref": "#/components/schemas/Employee" }
+		          }
+		        }
+		      },
+		      "responses": {
+		        "200": {
+		          "description": "Created Successfully",
+		          "content": {
+		            "application/json": {
+		              "schema": { "$ref": "#/components/schemas/Employee" }
+		            }
+		          }
+		        }
+		      }
+		    }
+		  },
+		  "/employees/counts": {
+		    "get": {
+		      "tags": ["employee-controller"],
+		      "summary": "Get statistics for dashboard tab counters",
+		      "operationId": "getEmployeeCounts",
+		      "responses": {
+		        "200": {
+		          "description": "Returns counts for All, Panelist, Recruiter, and Viewer",
+		          "content": {
+		            "application/json": {
+		              "schema": {
+		                "type": "object",
+		                "properties": {
+		                  "all": { "type": "integer" },
+		                  "pannelist": { "type": "integer" },
+		                  "recruiter": { "type": "integer" },
+		                  "viewer": { "type": "integer" }
+		                }
+		              }
+		            }
+		          }
+		        }
+		      }
+		    }
+		  },
+ 		  "/employees/{id}": {
+  		    "get": {
+  		      "tags": ["employee-controller"],
+		      "summary": "Get details for the profile drawer",
+		      "operationId": "getEmployeeById",
+		      "parameters": [
+		        {
+		          "name": "id",
+		          "in": "path",
+		          "required": true,
+		          "schema": { "type": "integer", "format": "int32" }
+		        }
+		      ],
+		      "responses": {
+		        "200": {
+		          "description": "OK",
+		          "content": {
+		            "application/json": {
+		              "schema": { "$ref": "#/components/schemas/Employee" }
+		            }
+		          }
+		        }
+		      }
+		    },
+		    "put": {
+		      "tags": ["employee-controller"],
+		      "summary": "Update employee details",
+		      "operationId": "updateEmployee",
+		      "parameters": [
+		        {
+		          "name": "id",
+		          "in": "path",
+		          "required": true,
+		          "schema": { "type": "integer", "format": "int32" }
+		        }
+		      ],
+		      "requestBody": {
+		        "required": true,
+		        "content": {
+		          "application/json": {
+		            "schema": { "$ref": "#/components/schemas/Employee" }
+		          }
+		        }
+		      },
+		      "responses": {
+		        "200": {
+		          "description": "Updated Successfully",
+		          "content": {
+		            "application/json": {
+		              "schema": { "$ref": "#/components/schemas/Employee" }
+		            }
+		          }
+		        }
+  		      }
+  		    },
+  		    "delete": {
+  		      "tags": ["employee-controller"],
+		      "summary": "Remove an employee",
+		      "operationId": "deleteEmployee",
+		      "parameters": [
+		        {
+		          "name": "id",
+		          "in": "path",
+		          "required": true,
+		          "schema": { "type": "integer", "format": "int32" }
+		        }
+		      ],
+		      "responses": {
+  		        "204": {
+  		          "description": "Deleted Successfully"
+  		        }
+  		      }
+  		    }
+  		  },
+ 		  "/employees/me/password": {
+  		    "put": {
+  		      "tags": ["employee-controller"],
+  		      "summary": "Change the logged-in employee password",
+  		      "operationId": "changeOwnPassword",
+  		      "requestBody": {
+  		        "required": true,
+  		        "content": {
+  		          "application/json": {
+  		            "schema": {
+  		              "$ref": "#/components/schemas/ChangePasswordRequest"
+  		            }
+  		          }
+  		        }
+  		      },
+  		      "responses": {
+  		        "200": {
+  		          "description": "Password updated successfully",
+  		          "content": {
+  		            "application/json": {
+  		              "schema": {
+  		                "$ref": "#/components/schemas/ChangePasswordResponse"
+  		              }
+  		            }
+  		          }
+  		        }
+  		      }
+  		    }
+ 		  },
+      "/drivetype": {
+        "get": {
+          "tags": [
+            "drive-type-controller"
+        ],
+        "operationId": "getAll_15",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveType"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "drive-type-controller"
+        ],
+        "operationId": "create_15",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveType"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveType"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drivejobs": {
+      "get": {
+        "tags": [
+          "drive-job-controller"
+        ],
+        "operationId": "getAll_16",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveJob"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "drive-job-controller"
+        ],
+        "operationId": "create_16",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveJob"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveJob"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drive": {
+      "get": {
+        "tags": [
+          "drive-controller"
+        ],
+        "operationId": "getAllDrives",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Drive"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "drive-controller"
+        ],
+        "operationId": "createDrive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Drive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Drive"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drive-status": {
+      "get": {
+        "tags": [
+          "drive-status-controller"
+        ],
+        "operationId": "getAllDriveStatuses",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveStatus"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "drive-status-controller"
+        ],
+        "operationId": "createDriveStatus",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DriveStatus"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drive-days": {
+      "get": {
+        "tags": [
+          "drive-day-controller"
+        ],
+        "operationId": "getAll_17",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DriveDay"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "drive-day-controller"
+        ],
+        "operationId": "create_17",
+        "parameters": [
+          {
+            "name": "driveId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DriveDay"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	  "/courses": {
+	        "get": {
+	          "tags": [
+	            "course-controller"
+	          ],
+	          "operationId": "fetchAllCourseDetails", 
+	          "responses": {
+	            "200": {
+	              "description": "List of courses retrieved successfully",
+	              "content": {
+	                "application/json": {
+	                  "schema": {
+	                    "type": "array",
+	                    "items": {
+	                      "$ref": "#/components/schemas/Course"
+	                    }
+	                  }
+	                }
+	              }
+	            }
+	          }
+	        },
+	        "post": {
+	          "tags": [
+	            "course-controller"
+	          ],
+	          "operationId": "registerNewCourse",
+	          "requestBody": {
+	            "content": {
+	              "application/json": {
+	                "schema": {
+	                  "$ref": "#/components/schemas/Course"
+	                }
+	              }
+	            },
+	            "required": true
+	          },
+	          "responses": {
+	            "201": {
+	              "description": "Course created successfully",
+	              "content": {
+	                "application/json": {
+	                  "schema": {
+	                    "$ref": "#/components/schemas/Course"
+	                  }
+	                }
+	              }
+	            }
+	          }
+	        }
+	      },
+	  "/colleges": {
+	    "get": {
+	      "tags": [
+	        "college-controller"
+	      ],
+	      "operationId": "searchColleges",
+	      "parameters": [
+	        {
+	          "name": "name",
+	          "in": "query",
+	          "required": false,
+	          "schema": {
+	            "type": "string"
+	          }
+	        },
+	        {
+	          "name": "location",
+	          "in": "query",
+	          "required": false,
+	          "schema": {
+	            "type": "string"
+	          }
+	        },
+	        {
+	          "name": "tier",
+	          "in": "query",
+	          "required": false,
+	          "schema": {
+	            "type": "integer"
+	          }
+	        }
+	      ],
+	      "responses": {
+	        "200": {
+	          "description": "OK",
+	          "content": {
+	            "application/json": {
+	              "schema": {
+	                "type": "array",
+	                "items": {
+	                  "$ref": "#/components/schemas/College"
+	                }
+	              }
+	            }
+	          }
+	        }
+	      }
+	    },
+	    "post": {
+	      "tags": [
+	        "college-controller"
+	      ],
+	      "operationId": "onboardCollege",
+	      "requestBody": {
+	        "content": {
+	          "application/json": {
+	            "schema": {
+	              "$ref": "#/components/schemas/College"
+	            }
+	          }
+	        },
+	        "required": true
+	      },
+	      "responses": {
+	        "200": {
+	          "description": "OK",
+	          "content": {
+	            "*/*": {
+	              "schema": {
+	                "$ref": "#/components/schemas/College"
+	              }
+	            }
+	          }
+	        }
+	      }
+	    }
+	  },
+    "/collegedrives": {
+      "get": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "getAll_20",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CollegeDrive"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "create_20",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollegeDrive"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollegeDrive"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/DetailedRounds": {
+      "get": {
+        "tags": [
+          "detailed-round-controller"
+        ],
+        "operationId": "getAllRounds",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DetailedRound"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "detailed-round-controller"
+        ],
+        "operationId": "createRound",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetailedRound"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailedRound"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+	"/placementofficers/college/{collegeId}": {
+	     "get": {
+	       "tags": [
+	         "placement-officer-controller"
+	       ],
+	       "operationId":"getOfficersByInstitution",
+	       "parameters": [
+	         {
+	           "name": "collegeId",
+	           "in": "path",
+	           "required": true,
+	           "schema": {
+	             "type": "integer",
+	             "format": "int32"
+	           }
+	         }
+	       ],
+	       "responses": {
+	         "200": {
+	           "description": "OK",
+	           "content": {
+	             "*/*": {
+	               "schema": {
+	                 "type": "array",
+	                 "items": {
+	                   "$ref": "#/components/schemas/PlacementOfficer"
+	                 }
+	               }
+	             }
+	           }
+	         }
+	       }
+	     }
+	   },
+    "/interview-rounds/student-drive-job/{id}": {
+      "get": {
+        "tags": [
+          "interview-rounds-controller"
+        ],
+        "operationId": "getByStudentDriveJob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewRounds"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/colleges/tier/{tierId}": {
+      "get": {
+        "tags": [
+          "college-controller"
+        ],
+        "operationId": "getByTier",
+        "parameters": [
+          {
+            "name": "tierId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/College"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/collegedrives/drive/{driveId}": {
+      "get": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "getByDriveId",
+        "parameters": [
+          {
+            "name": "driveId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CollegeDrive"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/collegedrives/college/{collegeId}": {
+      "get": {
+        "tags": [
+          "college-drive-controller"
+        ],
+        "operationId": "getByCollegeId",
+        "parameters": [
+          {
+            "name": "collegeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CollegeDrive"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+
+
+
+
+
+
+
+
+    "/rpoffline/drives/{driveId}": {
+  "get": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "getRecruiterDriveView",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Recruiter view of drive (aggregated)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OfflineDriveViewResponse"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+},"/rponline/drives/{driveId}": {
+  "get": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "getOnlineDriveView",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Online drive view for recruiter",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OnlineDriveViewResponse"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+}
+,
+"/rpostaff/drives/offline": {
+  "post": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "scheduleOfflineDrive",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CreateOfflineDriveRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+  "201": {
+    "description": "Offline drive scheduled successfully",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/CreateOfflineDriveResponse"
+        }
+      }
+    }
+  },
+  "400": {
+    "description": "Invalid input"
+  }
+}
+  }
+}
+,
+"/rposton/drives/online": {
+  "post": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "scheduleOnlineDrive",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CreateOnlineDriveRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+  "description": "Online drive scheduled successfully",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "#/components/schemas/CreateOnlineDriveResponse"
+      }
+    }
+  }
+},
+      "400": {
+        "description": "Invalid input"
+      }
+    }
+  }
+},
+"/rputoff/drives/offline/{driveId}": {
+  "put": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "updateOfflineDrive",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/UpdateOfflineDriveRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+  "description": "Offline drive scheduled successfully",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "#/components/schemas/CreateOfflineDriveResponse"
+      }
+    }
+  }
+},
+      "400": {
+        "description": "Invalid input"
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+},
+"/rputon/drives/online/{driveId}": {
+  "put": {
+    "tags": ["recruiter-drive-controller"],
+    "operationId": "updateOnlineDrive",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/UpdateOnlineDriveRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+  "description": "Online drive updated successfully",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "#/components/schemas/CreateOnlineDriveResponse"
+      }
+    }
+  }
+},
+      "400": {
+        "description": "Invalid input"
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+},
+"/rpall/drives": {
+  "get": {
+    "tags": ["recruiter-panelist-drive-controller"],
+    "operationId": "getAllDrivesForRecruiter",
+    "responses": {
+      "200": {
+        "description": "List of all drives (online and offline)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriveListCardResponse"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+},
+"/r/rounds": {
+  "get": {
+    "tags": ["recruiter-round-controller"],
+    "operationId": "getAllRoundss",
+    "responses": {
+      "200": {
+        "description": "List of all rounds",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/RoundView"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+},
+"/r/rounds/{roundId}": {
+  "put": {
+    "tags": ["recruiter-round-controller"],
+    "operationId": "updateRoundcustom",
+    "parameters": [
+      {
+        "name": "roundId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CreateRoundRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "Round updated successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RoundView"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Invalid round data"
+      },
+      "404": {
+        "description": "Round not found"
+      }
+    }
+  }
+},
+"/r/post/rounds": {
+  "post": {
+    "tags": ["recruiter-round-controller"],
+    "operationId": "createeRound",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/CreateRoundRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "Round created successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RoundView"
+            }
+          }
+        }
+      },
+      "400": {
+        "description": "Invalid input"
+      }
+    }
+  }
+},
+
+"/panelistoff/drives/{driveId}": {
+  "get": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "getPanelistOfflineDriveView",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Panelist view of offline drive with available days",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PanelistOfflineDriveViewResponse"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+},
+
+"/panelavailapplyoffline/offline/drives/{driveId}/availability": {
+  "post": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "applyOfflineDriveAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "format": "int32" }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OfflineAvailabilityRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": { "description": "Applied successfully with availability" },
+      "400": { "description": "Invalid drive day selection" },
+      "403": { "description": "Panelist requirement fulfilled" },
+      "404": { "description": "Drive not found" },
+      "409": { "description": "Already applied" }
+    }
+  }
+},
+"/panelavailapplyonline/online/drives/{driveId}/availability": {
+  "post": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "applyOnlineDriveAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "format": "int32" }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OnlineAvailabilityRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": { "description": "Applied successfully with slot" },
+      "400": { "description": "Invalid slot selection" },
+      "403": { "description": "Panelist requirement fulfilled" },
+      "404": { "description": "Drive not found" },
+      "409": { "description": "Slot already filled or already applied" }
+    }
+  }
+},
+"/panelavailupdateoffline/offline/drives/{driveId}/availability": {
+  "put": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "updateOfflineAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "format": "int32" }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OfflineAvailabilityRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": { "description": "Availability updated successfully" },
+      "403": { "description": "Panelist not applied" },
+      "404": { "description": "Drive not found" }
+    }
+  }
+},
+"/panelavailupdateonline/online/drives/{driveId}/availability": {
+  "put": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "updateOnlineAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "integer", "format": "int32" }
+      }
+    ],
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/OnlineAvailabilityRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "200": { "description": "Availability updated successfully" },
+      "403": { "description": "Panelist not applied" },
+      "409": { "description": "Slot conflict" }
+    }
+  }
+},
+"/panelistonlneview/drives/{driveId}": {
+  "get": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "getPanelistOnlineDriveView",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Panelist view of online drive with available slots",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PanelistOnlineDriveViewResponse"
+            }
+          }
+        }
+      },
+      "404": {
+        "description": "Drive not found"
+      }
+    }
+  }
+},
+"/panelist/my-drives": {
+  "get": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "getMyAppliedDrives",
+    "responses": {
+      "200": {
+        "description": "List of drives applied by the panelist",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PanelistMyDriveCardResponse"
+              }
+            }
+          }
+        }
+      },
+      "401": {
+        "description": "Unauthorized"
+      }
+    }
+  }
+} ,
+"/studentr/register": {
+  "post": {
+    "tags": ["student-registration-controller"],
+    "operationId": "registerStudent",
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/RegisterStudentRequest"
+          }
+        }
+      }
+    },
+    "responses": {
+      "201": {
+        "description": "Student registered successfully"
+      },
+      "400": {
+        "description": "Invalid request data"
+      },
+      "404": {
+        "description": "College or DriveJob not found"
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    }
+  }
+},
+"/paneldeleteoff/offline/drives/{driveId}/availability": {
+  "delete": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "deleteOfflineAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "204": {
+        "description": "Availability deleted successfully"
+      },
+      "401": {
+        "description": "Unauthorized"
+      },
+      "403": {
+        "description": "Panelist not applied to this drive"
+      },
+      "404": {
+        "description": "Drive not found"
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    }
+  }
+},
+"/paneldeleteon/online/drives/{driveId}/availability": {
+  "delete": {
+    "tags": ["panelist-drivemanagement-controller"],
+    "operationId": "deleteOnlineAvailability",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    ],
+    "responses": {
+      "204": {
+        "description": "Online availability deleted successfully"
+      },
+      "401": {
+        "description": "Unauthorized"
+      },
+      "403": {
+        "description": "Panelist not applied or drive not scheduled"
+      },
+      "404": {
+        "description": "Drive not found"
+      },
+      "500": {
+        "description": "Internal Server Error"
+      }
+    }
+  }
+}
+,
+
+
+
+
+  "/TierRoundManagement": {
+    "get": {
+      "tags": ["TierRoundManagement"],
+      "operationId": "getAllTiers",
+      "summary": "Get all tiers with rounds",
+      "responses": {
+        "200": {
+          "description": "List of tiers",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TierFullResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+
+      "post": {
+        "tags": ["TierRoundManagement"],
+        "operationId": "createTier",
+        "summary": "Create new tier",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Tier created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TierResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          }
+        }
+      }
+    },
+
+    "/TierRoundManagement/{tierId}": {
+
+      "delete": {
+        "tags": ["TierRoundManagement"],
+        "operationId": "deleteTier",
+        "summary": "Delete tier (cascade delete rounds)",
+        "parameters": [
+          {
+            "name": "tierId",
+            "in": "path",
+            "required": true,
+            "description": "Tier identifier",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Tier deleted successfully"
+          },
+          "404": {
+            "description": "Tier not found"
+          }
+        }
+      }
+    },
+
+    "/TierRoundManagement/{tierId}/round": {
+
+      "post": {
+        "tags": ["TierRoundManagement"],
+        "operationId": "addRound",
+        "summary": "Add round to tier (auto append at end)",
+        "parameters": [
+          {
+            "name": "tierId",
+            "in": "path",
+            "required": true,
+            "description": "Tier identifier",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TierRoundRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Round added successfully"
+          },
+          "404": {
+            "description": "Tier not found"
+          }
+        }
+      },
+
+      "put": {
+        "tags": ["TierRoundManagement"],
+        "operationId": "reorderRounds",
+        "summary": "Reorder rounds (drag & drop)",
+        "parameters": [
+          {
+            "name": "tierId",
+            "in": "path",
+            "required": true,
+            "description": "Tier identifier",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoundReorderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rounds reordered successfully"
+          },
+          "400": {
+            "description": "Invalid reorder request"
+          }
+        }
+      }
+    },
+
+    "/TierRoundManagement/{tierId}/round/{roundId}": {
+
+      "delete": {
+        "tags": ["TierRoundManagement"],
+        "operationId": "deleteRoundFromTier",
+        "summary": "Delete round from tier",
+        "parameters": [
+          {
+            "name": "tierId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "roundId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Round deleted successfully"
+          },
+          "404": {
+            "description": "Tier or round not found"
+          }
+        }
+      }
+    
+
+  },
+    "/panelists/students/{studentId}/interviews/start": {
+  "post": {
+    "tags": ["panelist-interview-management"],
+    "operationId": "startInterview",
+    "summary": "Panelist starts interview for a student (locks the interview for offline mode)",
+
+    "parameters": [
+      {
+        "name": "studentId",
+        "in": "path",
+        "required": true,
+        "description": "Unique ID of the student",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ],
+
+    "responses": {
+      "200": {
+        "description": "Interview started successfully"
+      },
+      "403": {
+        "description": "Only assigned panelist can start the interview"
+      },
+      "404": {
+        "description": "Student or interview round not found"
+      },
+      "409": {
+        "description": "Interview already started by another panelist"
+      },
+      "400": {
+        "description": "Invalid request or panelist not assigned to drive"
+      }
+    }
+  }
+},
+
+      "/panelists/students/{studentId}/interviews/feedback": {
+  "post": {
+    "tags": ["panelist-interview-management"],
+    "operationId": "givePanelistFeedback",
+    "summary": "Panelist submits feedback for student's current interview round",
+
+    "parameters": [
+      {
+        "name": "studentId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ],
+
+    "requestBody": {
+      "required": true,
+      "content": {
+        "application/json": {
+          "schema": {
+            "$ref": "#/components/schemas/GiveFeedbackRequest"
+          }
+        }
+      }
+    },
+
+    "responses": {
+      "200": {
+        "description": "Feedback submitted successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GiveFeedbackResponse"
+            }
+          }
+        }
+      },
+      "403": {
+        "description": "Only panelists can give feedback"
+      },
+      "404": {
+        "description": "Student or interview round not found"
+      }
+    }
+  }
+},"/panelists/my-interviews": {
+  "get": {
+    "tags": ["interview-management"],
+    "operationId": "panelistMyInterviewFeedbacksDashboard",
+    "summary": "View all interviews taken by panelist",
+    "description": "Returns all interviews (online and offline) conducted by the logged-in panelist along with student, round, date and slot details.",
+    "responses": {
+      "200": {
+        "description": "List of interviews",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PanelistInterviewListResponse"
+            }
+          }
+        }
+      },
+      "401": { "description": "User not logged in" },
+      "403": { "description": "Only panelists allowed" }
+    }
+  }
+},
+
+"/panelists/students/{studentId}/feedback": {
+  "get": {
+    "tags": ["interview-management"],
+    "operationId": "panelistMyInterviewFeedbackByStudent",
+    "summary": "View feedback given by panelist for a student",
+    "description": "Fetch feedback for the interview round conducted by the logged-in panelist for the given student.",
+    "parameters": [
+      {
+        "name": "studentId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "Feedback details",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PanelistFeedbackResponse"
+            }
+          }
+        }
+      },
+      "401": { "description": "User not logged in" },
+      "403": { "description": "Not your interview" },
+      "404": { "description": "Student or interview not found" }
+    }
+  }
+},
+
+      "/studentsss/{studentId}/interviews/written-test/evaluate": {
+      "post": {
+        "tags": ["interview-management"],
+        "operationId": "evaluateWrittenTest",
+        "summary": "Evaluate written test and update scores",
+
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "description": "Unique ID of the student",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WrittenTestEvaluationRequest"
+              }
+            }
+          }
+        },
+
+        "responses": {
+          "200": {
+            "description": "Written test evaluated successfully"
+          },
+          "404": {
+            "description": "Student interview not found"
+          },
+          "400": {
+            "description": "Invalid request"
+          }
+        }
+      }
+    },
+    "/panelists/drives/{driveId}/students": {
+"get": {
+"tags": ["interview-management"],
+"operationId": "getPanelistStudentsForInterviewManagement",
+"summary": "Get students for panelist based on drive type",
+"parameters": [
+  {
+    "name": "driveId",
+    "in": "path",
+    "required": true,
+    "schema": {
+      "type": "integer"
+    }
+  }
+],
+
+"responses": {
+  "200": {
+    "description": "Students fetched successfully",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/PanelistStudentListResponse"
+        }
+      }
+    }
+  },
+  "403": {
+    "description": "Unauthorized panelist"
+  },
+  "404": {
+    "description": "Drive not found"
+  }
+}
+
+}
+}
+,
+
+    "/interviews/{studDriveJobId}/assign-panelist": {
+      "post": {
+        "tags": ["interview-management"],
+        "operationId": "assignPanelist",
+        "summary": "Assign panelist for the current interview round",
+
+        "parameters": [
+          {
+            "name": "studDriveJobId",
+            "in": "path",
+            "required": true,
+            "description": "Student Drive Job ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+
+        "responses": {
+          "200": {
+            "description": "Panelist assigned successfully"
+          },
+          "404": {
+            "description": "Interview round not found"
+          }
+        }
+      }
+    },
+
+    "/studentsss/{studentId}/interviews/current-round": {
+      "get": {
+        "tags": ["interview-management"],
+        "operationId": "getCurrentInterviewRound",
+        "summary": "Get the current interview round of a student",
+
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "description": "Unique ID of the student",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+
+        "responses": {
+          "200": {
+            "description": "Current interview round retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrentRoundResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Student interview not found"
+          }
+        }
+      }
+    }
+
+,
+  "/studentsss/{studentId}/profile": {
+"get": {
+"tags": ["interview-management"],
+"operationId": "getStudentProfileByStudentId",
+
+
+"parameters": [
+  {
+    "name": "studentId",
+    "in": "path",
+    "required": true,
+    "schema": {
+      "type": "integer"
+    },
+    "description": "Unique ID of the student"
+  }
+],
+
+"responses": {
+  "200": {
+    "description": "Student profile retrieved successfully",
+    "content": {
+      "application/json": {
+        "schema": {
+          "$ref": "#/components/schemas/StudentProfileResponse"
+        }
+      }
+    }
+  },
+
+  "404": {
+    "description": "Student not found"
+  },
+
+  "500": {
+    "description": "Internal Server Error"
+  }
+}
+
+
+}
+},
+"/rrecruiterSS/interview-management/dashboard": {
+  "get": {
+    "tags": ["interview-management"],
+    "operationId": "recruiterInterviewManagementDashboard",
+    "summary": "Get recruiter interview dashboard data",
+    "responses": {
+      "200": {
+        "description": "Dashboard data fetched successfully",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/RecruiterInterviewDashboardResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+},
+"/student-list-from-drive/{driveId}": {
+  "get": {
+    "tags": [
+      "student-list-from-drive-controller"
+    ],
+    "operationId": "getStudentsByDriveId",
+    "parameters": [
+      {
+        "name": "driveId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    ],
+    "responses": {
+      "200": {
+        "description": "OK",
+        "content": {
+          "*/*": {
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DriveStudentResponse"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+
+ },
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "components": {
+    "schemas": {
+      "Tier": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tierNumber": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TierTotalRound": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalRounds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/Tier"
+          }
+        }
+      },
+      "DetailedRound": {
+        "required": [
+          "roundName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roundName": {
+            "type": "string"
+          }
+        }
+      },
+      "TierRound": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tierTotalRound": {
+            "$ref": "#/components/schemas/TierTotalRound"
+          },
+          "detailedRound": {
+            "$ref": "#/components/schemas/DetailedRound"
+          },
+          "roundOrder": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+	  "College": {
+	      "type": "object",
+	      "required": [
+	        "name",
+	        "location",
+	        "tier"
+	      ],
+	      "properties": {
+	        "id": {
+	          "type": "integer",
+	          "format": "int32",
+	          "readOnly": true
+	        },
+	        "name": {
+	          "type": "string"
+	        },
+	        "location": {
+	          "type": "string"
+	        },
+	        "tier": {
+	          "type": "integer",
+	          "format": "int32",
+	          "description": "Valid values are 1, 2, or 3"
+	        },
+	        "placementOfficer": {
+	          "$ref": "#/components/schemas/PlacementOfficer"
+	        }
+	      }
+	    },
+	    "Course": {
+	            "type": "object",
+	            "required": [
+	              "courseName"
+	            ],
+	            "properties": {
+	              "id": {
+	                "type": "integer",
+	                "format": "int32",
+	                "readOnly": true,
+	                "description": "Auto-generated by MySQL"
+	              },
+	              "courseName": {
+	                "type": "string",
+	                "maxLength": 50
+	              }
+	            }
+	          },
+	          "Stream": {
+	            "type": "object",
+	            "required": [
+	              "streamName"
+	            ],
+	            "properties": {
+	              "id": {
+	                "type": "integer",
+	                "format": "int32",
+	                "readOnly": true,
+	                "description": "Auto-generated by MySQL"
+	              },
+	              "streamName": {
+	                "type": "string",
+	                "maxLength": 50
+	              }
+	            }
+	          },
+	  		"Student": {
+	  		  "type": "object",
+	  		  "required": [
+	  		    "jobName",
+	  		    "firstName",
+	  		    "gender",
+	  		    "cgpa",
+	  		    "resumeLink",
+	  		    "email",
+	  		    "phoneNumber",
+	  		    "rollNo",
+	  		    "batch",
+	  		    "dob",
+	  		    "tenthPercent",
+	  		    "tenthYearOfPassing",
+	  		    "twelfthPercent",
+	  		    "twelfthYearOfPassing",
+	  		    "college",
+	  		    "course",
+	  		    "stream"
+	  		  ],
+	  		  "properties": {
+	  		    "id": {
+	  		      "type": "integer",
+	  		      "format": "int32",
+	  		      "readOnly": true
+	  		    },
+	  		    "jobName": {
+	  		      "type": "string",
+	  		      "description": "The name of the job role (e.g., Software Engineer) used by the backend to find the correct DriveJob"
+	  		    },
+	  		    "college": {
+	  		      "$ref": "#/components/schemas/College"
+	  		    },
+	  		    "course": {
+	  		      "$ref": "#/components/schemas/Course"
+	  		    },
+	  		    "stream": {
+	  		      "$ref": "#/components/schemas/Stream"
+	  		    },
+	  		    "fullName": {
+	  		      "type": "string",
+	  		      "description": "Used for the Dashboard list display"
+	  		    },
+	  		    "firstName": {
+	  		      "type": "string"
+	  		    },
+	  		    "lastName": {
+	  		      "type": "string"
+	  		    },
+	  		    "gender": {
+	  		      "type": "string",
+	  		      "maxLength": 1,
+	  		      "description": "M or F icon in Dashboard"
+	  		    },
+	  		    "cgpa": {
+	  		      "type": "number",
+	  		      "format": "double"
+	  		    },
+	  		    "resumeLink": {
+	  		      "type": "string"
+	  		    },
+	  		    "email": {
+	  		      "type": "string",
+	  		      "format": "email"
+	  		    },
+	  		    "phoneNumber": {
+	  		      "type": "string"
+	  		    },
+	  		    "rollNo": {
+	  		      "type": "integer",
+	  		      "format": "int32"
+	  		    },
+	  		    "batch": {
+	  		      "type": "string",
+	  		      "description": "Displays as 2023 - 2027 badge"
+	  		    },
+	  		    "dob": {
+	  		      "type": "string",
+	  		      "format": "date"
+	  		    },
+	  		    "tenthPercent": {
+	  		      "type": "integer",
+	  		      "format": "int32"
+	  		    },
+	  		    "tenthYearOfPassing": {
+	  		      "type": "integer",
+	  		      "format": "int32"
+	  		    },
+	  		    "twelfthPercent": {
+	  		      "type": "integer",
+	  		      "format": "int32"
+	  		    },
+	  		    "twelfthYearOfPassing": {
+	  		      "type": "integer",
+	  		      "format": "int32"
+	  		    },
+	  		    "currentBacklogs": {
+	  		      "type": "integer",
+	  		      "format": "int32",
+	  		      "default": 0
+	  		    },
+	  		    "alternateEmail": {
+	  		      "type": "string"
+	  		    },
+	  		    "alternatePhone": {
+	  		      "type": "string"
+	  		    }
+	  		  }
+	  		},
+      "Drive": {
+        "required": [
+          "driveStatus",
+          "driveType",
+          "employeeCreatedBy",
+          "endDate",
+          "startDate",
+          "totalPanelistApply"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "totalPanelistApply": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "employeeCreatedBy": {
+            "$ref": "#/components/schemas/Employee"
+          },
+          "driveType": {
+            "$ref": "#/components/schemas/DriveType"
+          },
+          "driveStatus": {
+            "$ref": "#/components/schemas/DriveStatus"
+          }
+        }
+      },
+      "DriveJob": {
+        "required": [
+          "backlogsEligibility",
+          "branch",
+          "cgpaCutoff",
+          "drive",
+          "job",
+          "stream",
+          "tenthCutOffPercentage",
+          "twelfthCutOffPercentage"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drive": {
+            "$ref": "#/components/schemas/Drive"
+          },
+          "job": {
+            "$ref": "#/components/schemas/Job"
+          },
+          "tenthCutOffPercentage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "twelfthCutOffPercentage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "backlogsEligibility": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "cgpaCutoff": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "branch": {
+            "$ref": "#/components/schemas/Course"
+          },
+          "stream": {
+            "$ref": "#/components/schemas/Stream"
+          },
+          "package": {
+            "type": "string"
+          }
+        }
+      },
+      "DriveStatus": {
+        "required": [
+          "statusName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "statusName": {
+            "type": "string"
+          }
+        }
+      },
+      "DriveType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mode": {
+            "type": "string"
+          }
+        }
+      },
+	  "Employee": {
+	  	    "type": "object",
+	  	    "required": [
+	  	      "name",
+	  	      "phoneNumber",
+	  	      "email",
+	  	      "gender",
+	  	      "level",
+	  	      "bu",
+	  	      "employeeStatusId"
+	  	    ],
+	  	    "properties": {
+	  	      "id": {
+	  	        "type": "integer",
+	  	        "format": "int32",
+	  	        "readOnly": true
+	  	      },
+	  	      "name": {
+	  	        "type": "string"
+	  	      },
+	  	      "phoneNumber": {
+	  	        "type": "string"
+	  	      },
+	  	      "email": {
+	  	        "type": "string"
+	  	      },
+	  	      "password": {
+	  	        "type": "string",
+	  	        "format": "password",
+	  	        "writeOnly": true
+	  	      },
+	  	      "gender": {
+	  	        "type": "string"
+	  	      },
+	  	      "level": {
+	  	        "type": "string"
+	  	      },
+	  	      "employeeStatusId": {
+	  	        "type": "integer",
+	  	        "description": "Used to map the ID during the 'Add' operation"
+	  	      },
+	  	      "employeeStatus": {
+	  	        "$ref": "#/components/schemas/EmployeeStatus",
+	  	        "readOnly": true,
+	  	        "description": "Used for displaying the Designation in the Dashboard"
+	  	      },
+	  	      "bu": {
+	  	        "type": "string"
+	  	      },
+	  	      "pannelistType": {
+	  	        "type": "string",
+	  	        "nullable": true
+	  	      }
+	  	    }
+	  	  },
+	  		    "DashboardResponse": {
+	  		      "type": "object",
+	  		      "properties": {
+	  		        "counts": { "$ref": "#/components/schemas/GetEmployeeCounts200Response" },
+	  		        "employees": { "type": "array", "items": { "$ref": "#/components/schemas/Employee" } }
+	  		      }
+	  		    },
+  	  		    "GetEmployeeCounts200Response": {
+  	  		      "type": "object",
+  	  		      "properties": {
+  	  		        "all": { "type": "integer" },
+  	  		        "pannelist": { "type": "integer" },
+  	  		        "recruiter": { "type": "integer" },
+  	  		        "viewer": { "type": "integer" }
+  	  		      }
+  	  		    },
+  	  		    "ChangePasswordRequest": {
+  	  		      "type": "object",
+  	  		      "required": [
+  	  		        "oldPassword",
+  	  		        "newPassword"
+  	  		      ],
+  	  		      "properties": {
+  	  		        "oldPassword": {
+  	  		          "type": "string",
+  	  		          "format": "password"
+  	  		        },
+  	  		        "newPassword": {
+  	  		          "type": "string",
+  	  		          "format": "password",
+  	  		          "minLength": 8,
+  	  		          "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9])\\S+$",
+  	  		          "description": "At least 8 characters with uppercase, lowercase, number, special character, and no spaces"
+  	  		        }
+  	  		      }
+  	  		    },
+  	  		    "ChangePasswordResponse": {
+  	  		      "type": "object",
+  	  		      "properties": {
+  	  		        "message": {
+  	  		          "type": "string"
+  	  		        }
+  	  		      }
+  	  		    },
+  	  	  "EmployeeStatus": {
+  	  	    "type": "object",
+  	  	    "required": [
+  	  	      "id",
+	  	      "designation"
+	  	    ],
+	  	    "properties": {
+	  	      "id": {
+	  	        "type": "integer",
+	  	        "format": "int32",
+	  	        "description": "Primary Key: 1 for Panelist, 2 for Recruiter, 3 for Viewer"
+	  	      },
+	  	      "designation": {
+	  	        "type": "string",
+	  	        "description": "The label shown on the dashboard tabs (e.g., Recruiter)"
+	  	      }
+	  	    }
+	  	  },
+	  	  "Job": {
+	  	    "type": "object",
+	  	    "required": [
+	  	      "jobRole",
+	  	      "tier"
+	  	    ],
+	  	    "properties": {
+	  	      "id": {
+	  	        "type": "integer",
+	  	        "format": "int32"
+	  	      },
+	  	      "jobRole": {
+	  	        "type": "string"
+	  	      },
+	  	      "employeeId": {
+	  	        "type": "integer",
+	  	        "format": "int32",
+	  	        "description": "ID of the recruiter (John Doe)"
+	  	      },
+	  	      "tier": {
+	  	        "type": "integer",
+	  	        "format": "int32",
+	  	        "description": "ID of the eligibility tier"
+	  	      }
+	  	    }
+	  	  },
+      "StudentDriveJob": {
+        "required": [
+          "driveJob",
+          "student"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "driveJob": {
+            "$ref": "#/components/schemas/DriveJob"
+          },
+          "student": {
+            "$ref": "#/components/schemas/Student"
+          }
+        }
+      },
+      "LocalTime": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minute": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "second": {
+            "type": "integer",
+            "format": "int32"
+          }
+          
+        }
+      },
+      "Slot": {
+        "required": [
+          "endTime",
+          "startTime"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startTime": {
+            "$ref": "#/components/schemas/LocalTime"
+          },
+          "endTime": {
+            "$ref": "#/components/schemas/LocalTime"
+          }
+        }
+      },
+      "DriveDay": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drive": {
+            "$ref": "#/components/schemas/Drive"
+          },
+          "dates": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "SlotDriveDay": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "driveDay": {
+            "$ref": "#/components/schemas/DriveDay"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/Slot"
+          }
+        }
+      },
+	  "PlacementOfficer": {
+	      "type": "object",
+	      "required": [
+	        "name",
+	        "phoneNumber",
+	        "email",
+	        "collegeId"
+	      ],
+	      "properties": {
+	        "id": {
+	          "type": "integer",
+	          "format": "int32",
+	          "readOnly": true
+	        },
+	        "name": {
+	          "type": "string"
+	        },
+	        "phoneNumber": {
+	          "type": "string",
+	          "minLength": 10,
+	          "maxLength": 10
+	        },
+	        "email": {
+	          "type": "string",
+	          "format": "email"
+	        },
+	        "collegeId": {
+	          "type": "integer",
+	          "format": "int32",
+	          "description": "The ID of the college this officer belongs to"
+	        }
+	      }
+	    },
+      "PanelistDrive": {
+        "required": [
+          "drive"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drive": {
+            "$ref": "#/components/schemas/Drive"
+          },
+          "panelistHR": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "panelistTechnical": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "panelistG13": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PanelistAvailability": {
+        "required": [
+          "driveDay",
+          "employee"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "employee": {
+            "$ref": "#/components/schemas/Employee"
+          },
+          "driveDay": {
+            "$ref": "#/components/schemas/DriveDay"
+          },
+          "remarks": {
+            "type": "string"
+          }
+        }
+      },
+      "OnlineSlot": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "slotDriveDay": {
+            "$ref": "#/components/schemas/SlotDriveDay"
+          },
+          "employee": {
+            "$ref": "#/components/schemas/Employee"
+          }
+        }
+      },
+      "InterviewStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Interview": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentDriveJob": {
+            "$ref": "#/components/schemas/StudentDriveJob"
+          },
+          "currentRound": {
+            "$ref": "#/components/schemas/DetailedRound"
+          },
+          "interviewStatus": {
+            "$ref": "#/components/schemas/InterviewStatus"
+          },
+          "interviewLink": {
+            "type": "string"
+          },
+          "heLink": {
+            "type": "string"
+          },
+          "totalMarks": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPercentage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "panelistAvailability": {
+            "$ref": "#/components/schemas/PanelistAvailability"
+          },
+          "onlineSlot": {
+            "$ref": "#/components/schemas/OnlineSlot"
+          }
+        }
+      },
+      "InterviewRounds": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "studentDriveJob": {
+            "$ref": "#/components/schemas/StudentDriveJob"
+          },
+          "detailedRound": {
+            "$ref": "#/components/schemas/DetailedRound"
+          },
+          "totalScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "feedback": {
+            "type": "string"
+          },
+          "interviewStatus": {
+            "$ref": "#/components/schemas/InterviewStatus"
+          },
+          "detailedScore": {
+            "type": "string"
+          },
+          "techSkillsRecommendation": {
+            "type": "string"
+          },
+          "panelistAvailability": {
+            "$ref": "#/components/schemas/PanelistAvailability"
+          },
+          "onlineSlot": {
+            "$ref": "#/components/schemas/OnlineSlot"
+          }
+        }
+      },
+      "CollegeDrive": {
+        "required": [
+          "college",
+          "drive"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drive": {
+            "$ref": "#/components/schemas/Drive"
+          },
+          "college": {
+            "$ref": "#/components/schemas/College"
+          }
+        }
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+      "OfflineDriveViewResponse": {
+        "type": "object",
+        "properties": {
+
+          "driveType": {
+            "$ref": "#/components/schemas/DriveTypeoff"
+          },
+          "driveStatus": {
+            "$ref": "#/components/schemas/DriveStatuss"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "college": {
+            "$ref": "#/components/schemas/Collegee"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DriveJobb"
+            }
+          },
+          "panelistDrive": {
+            "type": "array",
+            "items": {
+            "$ref": "#/components/schemas/PanelistRequirementByDay"
+          }},
+          "panelistAvailabilityy": {
+  "type": "array",
+  "items": {
+    "$ref": "#/components/schemas/PanelistAvailabilityy"
+  }
+}
+
+        }
+      },
+      "PanelistRequirementByDay": {
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "example": "2025-01-15"
+    },
+    "panelistRequirement": {
+      "$ref": "#/components/schemas/PanelistRequirementView"
+    }
+  },
+  "required": ["date", "panelistRequirement"]
+},
+
+      "DriveTypeoff": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "example": "Offline"
+          }
+        }
+      },
+      "DriveTypeon": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "example": "Online"
+          }
+        }
+      },
+
+      "DriveStatuss": {
+        "type": "object",
+        "properties": {
+          "statusName": {
+            "type": "string",
+            "example": "Scheduled"
+          }
+        }
+      },
+
+      "Collegee": {
+        "type": "object",
+        "properties": {
+          "collegeName": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string"
+          },"location":{
+            "type":"string"
+          }
+        }
+      },
+      "Collegeee": {
+        "type": "object",
+        "properties": {
+          "collegeName": {
+            "type": "string"
+          }
+        }
+      },
+
+      "DriveJobb": {
+  "type": "object",
+  "required": [
+    "jobTitle",
+    "courseNames",
+    "streamName",
+    "min10thPercent",
+    "min12thPercent",
+    "minCgpa",
+    "maxBacklogs"
+  ],
+  "properties": {
+    "jobTitle": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string"
+    },
+    "courseNames": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "streamName": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "min10thPercent": {
+      "type": "integer"
+    },
+    "min12thPercent": {
+      "type": "integer"
+    },
+    "minCgpa": {
+      "type": "number",
+      "format": "float"
+    },
+    "maxBacklogs": {
+      "type": "integer"
+    }
+  }
+}
+,
+
+"PanelistAvailabilityy": {
+  "type": "object",
+  "properties": {
+    "EmployeeName": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "description": "HR / TECHNICAL / G13"
+    },
+    "availableDates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  }
+},"DriveDayy": {
+  "type": "object",
+  "properties": {
+    "driveDate": {
+      "type": "string",
+      "format": "date",
+      "example": "2026-01-22"
+    }
+  },
+  "required": ["driveDate"]
+}
+,
+"Slott": {
+  "type": "object",
+  "properties": {
+    "startTime": {
+      "type": "string",
+      "example": "10:00"
+    },
+    "endTime": {
+      "type": "string",
+      "example": "11:00"
+    }
+  },
+  "required": ["startTime", "endTime"]
+}
+,
+"DriveDaySlott": {
+  "type": "object",
+  "properties": {
+    "driveDay": {
+      "$ref": "#/components/schemas/DriveDayy"
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/components/schemas/Slott"
+      }
+    }
+  },
+  "required": ["driveDay", "slots"]
+}
+,
+
+
+
+"OnlineSlott": {
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "startTime": {
+      "type": "string",
+      "example": "10:00"
+    },
+    "endTime": {
+      "type": "string",
+      "example": "11:00"
+    },
+    "employeeName": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "example": "TECHNICAL"
+    }
+  }
+},
+
+
+
+
+"OnlineDriveViewResponse": {
+  
+    
+      "type": "object",
+      "properties": {
+         "driveType": {
+            "$ref": "#/components/schemas/DriveTypeon"
+          },
+          "driveStatus": {
+            "$ref": "#/components/schemas/DriveStatuss"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date"
+          },
+         "college": {
+           "type": "array",
+            "items": {
+            "$ref": "#/components/schemas/Collegee"
+         }
+          },
+
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DriveJobb"
+            }
+          },
+          "panelistDrive": {
+           "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+          },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/DriveDaySlott"
+          }
+        },
+         "onlineslots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/OnlineSlott"
+      }
+    }
+      }
+    
+  
+},
+"CreateOfflineDriveRequest": {
+  "type": "object",
+  "required": [
+    "startDate",
+    "endDate",
+    "collegeId",
+    "jobs",
+    "panelistRequirement"
+  ],
+  "properties": {
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "college": {
+            "$ref": "#/components/schemas/Collegee"
+          },
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+    "panelistRequirement": {
+     "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+    }
+  }
+},
+
+
+"CreateOnlineDriveRequest": {
+  "type": "object",
+  "required": [
+    "startDate",
+    "endDate",
+    "collegeName",
+    "jobs",
+    "slots",
+    "eligibility",
+    "panelistRequirement"
+  ],
+  "properties": {
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "collegeName": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "#/components/schemas/Collegee"
+      }
+    },
+
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/components/schemas/DriveDaySlott"
+      }
+    },
+    "panelistRequirement": {
+      "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+    }
+    
+  }
+},
+"UpdateOfflineDriveRequest": {
+  "type": "object",
+  "required": [
+    "startDate",
+    "endDate",
+    "jobs",
+    "panelistRequirement"
+  ],
+  "properties": {
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+    "driveStatus": { "type": "string", "description": "Optional: update drive status", "enum": [ "SCHEDULED", "IN PROGRESS", "COMPLETED", "CANCELLED" ] },
+
+    "panelistRequirement": {
+     "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+    }
+  }
+},
+"UpdateOnlineDriveRequest": { 
+  "type": "object",
+  "required": [ "startDate", "endDate", "jobs", "slots", "panelistRequirement" ], 
+"properties": { "startDate": { "type": "string", "format": "date" }, 
+"endDate": { "type": "string", "format": "date" }, 
+"jobs": { "type": "array", "minItems": 1,
+ "items": { "$ref": "#/components/schemas/DriveJobb" } }, 
+ "slots": { "type": "array", "minItems": 1, 
+ "items": { "$ref": "#/components/schemas/DriveDaySlott" } },
+ "driveStatus": { "type": "string", 
+ "description": "Optional: update drive status", "enum": [ "SCHEDULED", "IN PROGRESS", "COMPLETED", "CANCELLED" ] }, "panelistRequirement": { "type": "array", "items": { "$ref": "#/components/schemas/PanelistRequirementByDay" }} } },
+
+"DriveListCardResponse": {
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "format": "int64",
+      "example": 36
+    },
+    "driveType": {
+      "type": "string",
+      "enum": ["ONLINE", "OFFLINE"]
+    },
+    "driveStatus": {
+      "$ref": "#/components/schemas/DriveStatuss"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "collegeNames": {
+      "$ref": "#/components/schemas/Collegeee"
+    },
+    "appliedCount": {
+      "type": "integer",
+      "example": 700
+    }
+  }
+},
+"RoundView": {
+  "type": "object",
+  "required": ["roundName","id"],
+  "properties": {
+    "id": { "type": "integer" },
+    "roundName": {
+      "type": "string",
+      "example": "Technical Round 1"
+    }
+  }
+}
+,
+"CreateRoundRequest": {
+  "type": "object",
+  "required": ["roundName"],
+  "properties": {
+    "roundName": {
+      "type": "string",
+      "example": "Technical Round 1"
+    }
+  }
+},
+
+"PanelistRequirementView": {
+  "type": "object",
+  "properties": {
+
+    "hrRequired": {
+      "type": "integer",
+      "example": 3
+    },
+    "hrApplied": {
+      "type": "integer",
+      "example": 2
+    },
+
+    "technicalRequired": {
+      "type": "integer",
+      "example": 4
+    },
+    "technicalApplied": {
+      "type": "integer",
+      "example": 4
+    },
+
+    "g13Required": {
+      "type": "integer",
+      "example": 1
+    },
+    "g13Applied": {
+      "type": "integer",
+      "example": 0
+    }
+  }
+}
+,
+"PanelistOfflineDriveViewResponse": {
+  "type": "object",
+  "properties": {
+
+    "driveType": {
+      "$ref": "#/components/schemas/DriveTypeoff"
+    },
+
+    "driveStatus": {
+      "$ref": "#/components/schemas/DriveStatuss"
+    },
+
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "college": {
+      "$ref": "#/components/schemas/Collegee"
+    },
+
+    "jobs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+
+    "panelistRequirement": {
+     "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+    },
+
+    "driveDays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveDayy"
+      }
+    },
+
+    "alreadyApplied": {
+      "type": "boolean",
+      "example": false
+    },
+    "appliedDates": {
+      "type": "array",
+      "description": "Dates already submitted by this panelist. Populated only when alreadyApplied is true.",
+      "items": {
+        "type": "string",
+        "format": "date",
+        "example": "2026-03-15"
+      }
+    }
+    
+
+  }
+},
+"OfflineAvailabilityRequest": {
+  "type": "object",
+  "required": ["driveDays"],
+  "properties": {
+    "driveDays": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "format": "date",
+        "example": "2025-01-15"
+      }
+    }
+  }
+},
+"OnlineAvailabilityRequest": {
+  "type": "object",
+  "required": ["selections"],
+  "properties": {
+    "selections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["date", "startTime", "endTime"],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "startTime": {
+            "type": "string",
+            "example": "10:00"
+          },
+          "endTime": {
+            "type": "string",
+            "example": "12:30"
+          }
+        }
+      }
+    }
+  }
+},
+"PanelistOnlineDriveViewResponse": {
+  "type": "object",
+  "properties": {
+    "driveType": {
+      "$ref": "#/components/schemas/DriveTypeon"
+    },
+    "driveStatus": {
+      "$ref": "#/components/schemas/DriveStatuss"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "colleges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Collegee"
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+    "panelistRequirement": {
+      "type": "array",
+            "items": {
+      "$ref": "#/components/schemas/PanelistRequirementByDay"
+    }
+    },
+    "driveDays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveDaySlott"
+      }
+    },
+    "alreadyApplied": {
+      "type": "boolean",
+      "example": false
+    },
+    "appliedSlots": {
+      "type": "array",
+      "description": "Slots already submitted by this panelist. Populated only when alreadyApplied is true.",
+      "items": {
+        "$ref": "#/components/schemas/AppliedSlot"
+      }
+    }
+  }
+},
+"PanelistMyDriveCardResponse": {
+  "type": "object",
+  "properties": {
+    "id": {                    
+      "type": "integer",
+      "format": "int64"
+    },
+    "driveType": {
+      "type": "string",
+      "enum": ["ONLINE", "OFFLINE"]
+    },
+    "driveStatus": {
+      "$ref": "#/components/schemas/DriveStatuss"
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "colleges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Collegeee"
+      }
+    }
+  }
+},
+
+  "RegisterStudentRequest": {
+    "type": "object",
+    "required": [
+      "collegeName",
+      "firstName",
+      "lastName",
+      "gender",
+      "cgpa",
+      "resumeLink",
+      "email",
+      "phoneNumber",
+      "rollNo",
+      "courseName",
+      "batch",
+      "streamName",
+      "dob",
+      "tenthPercent",
+      "tenthYearOfPassing",
+      "twelfthPercent",
+      "twelfthYearOfPassing",
+      "currentBacklogs",
+      "jobName"
+    ],
+    "properties": {
+      "collegeName": { "type": "string" },
+      "firstName": { "type": "string" },
+      "lastName": { "type": "string" },
+      "gender": { "type": "string", "enum": ["M", "F", "O"] },
+      "cgpa": { "type": "number", "format": "double", "minimum": 0, "maximum": 10 },
+      "resumeLink": { "type": "string", "format": "uri" },
+      "email": { "type": "string", "format": "email" },
+      "phoneNumber": { "type": "string", "minLength": 10, "maxLength": 10 },
+      "rollNo": { "type": "integer" },
+
+      "courseName": {
+        "type": "string",
+        "description": "Course name (e.g., AID, ECE, CSE)",
+        "example": "AID"
+      },
+
+      "batch": { 
+        "type": "string",
+        "example": "2023-27"
+      },
+
+      "streamName": {
+        "type": "string",
+        "description": "Stream name (e.g., Btech, Mtech, Bsc)",
+        "example": "Btech"
+      },
+
+      "dob": { "type": "string", "format": "date" },
+      "tenthPercent": { "type": "number" },
+      "tenthYearOfPassing": { "type": "integer" },
+      "twelfthPercent": { "type": "number" },
+      "twelfthYearOfPassing": { "type": "integer" },
+      "currentBacklogs": { "type": "integer" },
+
+      "alternateEmail": { "type": "string", "format": "email"},
+      "alternatePhone": { "type": "string"},
+
+      "jobName": {
+        "type": "string",
+        "description": "Job name the student is applying for",
+        "example": "Software Engineer"
+      }
+    }
+  },
+   "RoundResponse": {
+  "type": "object",
+  "properties": {
+    "tierRoundId": {
+    "type": "integer",
+    "format": "int64"
+    },
+    "roundName": {
+      "type": "string"
+    },
+    "roundOrder": {
+      "type": "integer"
+    }
+  }
+}
+,
+  
+      "TierFullResponse": {
+        "type": "object",
+        "properties": {
+          "tierId": {
+      "type": "integer",
+      "format": "int32"
+    },
+          "tierNumber": {
+            "type": "integer"
+          },
+          "totalRounds": {
+            "type": "integer"
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoundResponse"
+            }
+          }
+        }
+      },
+      "TierRequest": {
+        "type": "object",
+        "properties": {
+          "tierNumber": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "required": ["tierNumber"]
+      },
+
+ "TierResponse": {
+        "type": "object",
+        "properties": {
+          "tierNumber": {
+            "type": "integer",
+            "example": 1
+          }
+        }
+      },
+
+      "TierRoundRequest": {
+        "type": "object",
+        "properties": {
+          "detailedRoundId": {
+            "type": "integer",
+            "example": 3
+          }
+        },
+        "required": ["detailedRoundId"]
+      },
+        "RoundReorderRequest": {
+        "type": "object",
+        "properties": {
+          "roundIdsInOrder": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "example": [5, 3, 2, 4]
+          }
+        },
+        "required": ["roundIdsInOrder"]
+      },
+        "CurrentRoundResponse": {
+    "type": "object",
+    "properties": {
+      "studentId": {
+        "type": "integer"
+      },
+      "currentRound": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    }
+  },
+    "WrittenTestEvaluationRequest": {
+    "type": "object",
+    "required": [
+      "aptitude",
+      "logical",
+      "numerical"
+    ],
+    "properties": {
+      "aptitude": {
+        "type": "integer",
+        "description": "Aptitude score"
+      },
+      "logical": {
+        "type": "integer",
+        "description": "Logical reasoning score"
+      },
+      "numerical": {
+        "type": "integer",
+        "description": "Numerical ability score"
+      }
+    }
+  },
+  
+      "GiveFeedbackRequest": {
+        "type": "object",
+        "required": [
+          "interviewStatusId",
+          "techSkillsRecommendation",
+          "feedback"
+        ],
+        "properties": {
+          "interviewStatusId": {
+            "type": "integer",
+            "description": "Interview status after evaluation"
+          },
+          "techSkillsRecommendation": {
+            "type": "string",
+            "description": "Recommended technologies or skills"
+          },
+          "feedback": {
+            "type": "string",
+            "description": "Panelist feedback for the student"
+          }
+        }
+      },
+
+      "GiveFeedbackResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Feedback submitted successfully"
+          },
+          "currentRoundId": {
+            "type": "integer",
+            "description": "Interview round where feedback was applied"
+          },
+          "nextRoundCreated": {
+            "type": "boolean",
+            "description": "Indicates whether the next round was automatically created"
+          }
+        }
+      }
+      ,
+      "PanelistStudentListResponse": {
+"type": "object",
+"properties": {
+"driveId": {
+"type": "integer",
+"format": "int32"
+},
+"driveType": {
+"type": "string",
+"example": "ONLINE"
+},
+"students": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/PanelistStudentView"
+}
+}
+}
+},
+
+"PanelistStudentView": {
+"type": "object",
+"properties": {
+  "studentId": {
+      "type": "integer",
+      "format": "int32"
+   },
+"studentName": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"currentRound": {
+"type": "string"
+},
+"interviewStatus": {
+"type": "string"
+},
+"onlineSlotId": {
+"type": "integer",
+"format": "int32",
+"nullable": true
+}
+}
+}
+,
+  "StudentProfileResponse": {
+"type": "object",
+"properties": {
+
+"studentId": { "type": "integer" },
+"firstName": { "type": "string" },
+"lastName": { "type": "string" },
+"gender": { "type": "string", "enum": ["M","F"] },
+
+"resumeLink": { "type": "string", "format": "uri" },
+
+"email": { "type": "string" },
+"phoneNumber": { "type": "string" },
+
+"rollNo": { "type": "integer" },
+"batch": { "type": "string" },
+
+"cgpa": { "type": "number" },
+
+"collegeName": { "type": "string" },
+"collegeTier": { "type": "string" },
+
+"courseName": { "type": "string" },
+"streamName": { "type": "string" },
+
+"tenthPercent": { "type": "number" },
+"tenthYearOfPassing": { "type": "integer" },
+
+"twelfthPercent": { "type": "number" },
+"twelfthYearOfPassing": { "type": "integer" },
+
+"currentBacklogs": { "type": "integer" },
+
+"interviewTimeline": {
+  "type": "array",
+  "items": {
+    "$ref": "#/components/schemas/InterviewRoundDetails"
+  }
+}
+
+
+}
+}
+,"PanelistInterviewListResponse": {
+  "type": "object",
+  "properties": {
+    "interviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PanelistInterviewView"
+      }
+    }
+  }
+},
+
+"PanelistInterviewView": {
+  "type": "object",
+  "properties": {
+
+    "studentId": { "type": "integer" },
+    "studentName": { "type": "string" },
+    "email": { "type": "string" },
+
+    "collegeName": { "type": "string" },
+    "collegeTier": {
+  "type": "integer",
+  "example": 1
+},
+
+    "roundName": {
+      "type": "string",
+      "example": "Technical Interview"
+    },
+
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "slot": {
+      "$ref": "#/components/schemas/SlotDetails"
+    },
+
+    "interviewStatus": {
+      "type": "string",
+      "enum": ["Completed", "Rejected", "In progress"]
+    },
+
+    "feedback": { "type": "string" },
+    "techSkillsRecommendation": { "type": "string" }
+  }
+},
+
+"SlotDetails": {
+  "type": "object",
+  "properties": {
+    "driveDay": {
+      "type": "object",
+      "properties": {
+        "driveDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "startTime": {
+          "type": "string",
+          "example": "09:00"
+        },
+        "endTime": {
+          "type": "string",
+          "example": "10:00"
+        }
+      }
+    }
+  }
+},
+
+"PanelistFeedbackResponse": {
+  "type": "object",
+  "properties": {
+
+    "roundName": { "type": "string" },
+
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+
+    "slot": {
+      "$ref": "#/components/schemas/SlotDetails"
+    },
+
+    "interviewStatus": {
+      "type": "string",
+      "enum": ["Completed", "Rejected", "In progress"]
+    },
+
+    "feedback": { "type": "string" },
+    "techSkillsRecommendation": { "type": "string" }
+  }
+},
+"InterviewRoundDetails": {
+"type": "object",
+"properties": {
+
+"roundName": {
+  "type": "string",
+  "example": "Technical Round 1"
+},
+
+"interviewerName": {
+  "type": "string"
+},
+
+"date": {
+  "type": "string",
+  "format": "date"
+},
+
+"status": {
+  "type": "string",
+  "enum": [
+    "Completed",
+    "Rejected",
+    "In progress"
+  ]
+},
+
+"scores": {
+  "$ref": "#/components/schemas/RoundScores"
+},
+
+"feedback": {
+  "type": "string"
+}
+
+
+}
+}
+,
+"RoundScores": {
+"type": "object",
+"properties": {
+
+"logicalScore": { "type": "number" },
+"aptitudeScore": { "type": "number" },
+"numericalScore": { "type": "number" }
+
+
+
+}
+},
+"RecruiterInterviewDashboardResponse": {
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/InterviewDashboardItem"
+      }
+    }
+  }
+},
+"InterviewDashboardItem": {
+  "type": "object",
+  "properties": {
+        "studentId": {
+      "type": "integer",
+      "example": 23
+    },
+    "studentName": {
+      "type": "string",
+      "example": "Anil Kumar V"
+    },
+    "collegeName": {
+      "type": "string",
+      "example": "IIT Delhi"
+    },
+    "collegeTier": {
+      "type": "integer",
+      "example": 1
+    },
+    "currentRound": {
+      "type": "string",
+      "example": "Technical Interview"
+    }
+  },
+  "required": [
+    "studentName",
+    "collegeName",
+    "collegeTier",
+    "currentRound"
+  ]
+},
+"CreateOfflineDriveResponse": {
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "example": 101
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date",
+      "example": "2026-04-01"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date",
+      "example": "2026-04-03"
+    },
+    "college": {
+      "$ref": "#/components/schemas/Collegee"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+    "panelistRequirement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PanelistRequirementByDay"
+      }
+    }
+  }
+},
+"CreateOnlineDriveResponse": {
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer",
+      "example": 201
+    },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "endDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "collegeName": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/Collegee"
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveJobb"
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/DriveDaySlott"
+      }
+    },
+    "panelistRequirement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/PanelistRequirementByDay"
+      }
+    }
+  }
+},
+"AppliedSlot": {
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "example": "2026-03-15"
+    },
+    "startTime": {
+      "type": "string",
+      "example": "09:00"
+    },
+    "endTime": {
+      "type": "string",
+      "example": "10:00"
+    }
+  }
+},
+"DriveStudentResponse": {
+  "type": "object",
+  "properties": {
+    "studentDriveJobId": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "studentId": {
+      "type": "integer",
+      "format": "int64"
+    },
+    "fullName": {
+      "type": "string"
+    },
+    "collegeName": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "integer",
+      "format": "int32"
+    },
+    "currentRound": {
+      "type": "string"
+    }
+  }
+}
+
+
+
+    }
+  }
+}

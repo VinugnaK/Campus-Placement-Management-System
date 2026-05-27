@@ -1,0 +1,196 @@
+<ng-container *ngIf="loading; else content">
+  <div class="state-box">Loading drive details...</div>
+</ng-container>
+
+<ng-template #content>
+
+  <!-- ERROR STATE -->
+  <div *ngIf="error && !drive" class="state-box error-state">
+    {{ error }}
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div *ngIf="drive" class="detail-container">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <button class="back-btn" (click)="goBack()">← Back</button>
+      <div class="header-center">
+        <span class="mode-badge"
+              [class.online]="isOnline()"
+              [class.offline]="!isOnline()">
+          {{ isOnline() ? 'Online' : 'Offline' }}
+        </span>
+
+        <span class="status-badge"
+          [class.status-scheduled]="drive.driveStatus?.statusName === 'SCHEDULED'"
+          [class.status-progress]="drive.driveStatus?.statusName === 'IN PROGRESS'"
+          [class.status-cancelled]="drive.driveStatus?.statusName === 'CANCELLED'"
+          [class.status-completed]="drive.driveStatus?.statusName === 'COMPLETED'">
+          {{ drive.driveStatus?.statusName }}
+        </span>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div *ngIf="submitSuccess" class="feedback success">✓ {{ submitSuccess }}</div>
+    <div *ngIf="error && drive" class="feedback error-msg">✗ {{ error }}</div>
+
+    <!-- MAIN GRID -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="left-col">
+
+        <!-- DRIVE PERIOD -->
+        <div class="card">
+          <div class="card-title">Drive Period</div>
+          <div class="date-range">
+            <div class="date-box">
+              <div class="date-label">From</div>
+              <div class="date-val">{{ drive.startDate }}</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="date-box">
+              <div class="date-label">To</div>
+              <div class="date-val">{{ drive.endDate }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLLEGES -->
+        <div class="card">
+          <div class="card-title">College(s)</div>
+          <div class="college-item" *ngFor="let c of collegeList">
+            <div class="college-name">{{ c.collegeName }}</div>
+            <div class="college-meta">
+              <span class="tag">Tier {{ c.tier }}</span>
+              <span class="tag">{{ c.location }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOBS -->
+        <div class="card">
+          <div class="card-title">Job Roles</div>
+          <div class="job-item" *ngFor="let j of drive.jobs || []">
+            <div class="job-header">
+              <span class="job-title">{{ j.jobTitle }}</span>
+              <span class="job-pkg">{{ j.package }}</span>
+            </div>
+            <div class="job-meta">
+              <span class="tag">{{ getJobStreamName(j) || 'Stream not set' }}</span>
+              <span class="tag" *ngIf="getJobCourseNames(j).length">
+                {{ getJobCourseNames(j).join(', ') }}
+              </span>
+              <span class="tag">CGPA ≥ {{ j.minCgpa }}</span>
+              <span class="tag">Max Backlogs: {{ j.maxBacklogs }}</span>
+            </div>
+            <div class="job-meta" style="margin-top:6px">
+              <span class="tag">10th ≥ {{ j.min10thPercent }}%</span>
+              <span class="tag">12th ≥ {{ j.min12thPercent }}%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANELIST REQUIREMENTS -->
+        <div class="card">
+          <div class="card-title">Panelist Requirements</div>
+          <div class="req-scroll">
+            <table class="req-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>HR</th>
+                  <th>Technical</th>
+                  <th>G13</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let r of drive.panelistRequirement || []">
+                  <td>{{ r.date }}</td>
+                  <td>{{ r.panelistRequirement.hrApplied }} / {{ r.panelistRequirement.hrRequired }}</td>
+                  <td>{{ r.panelistRequirement.technicalApplied }} / {{ r.panelistRequirement.technicalRequired }}</td>
+                  <td>{{ r.panelistRequirement.g13Applied }} / {{ r.panelistRequirement.g13Required }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <div class="avail-panel">
+
+          <div class="panel-title">
+            {{ isOnline() ? 'Select Time Slots' : 'Select Dates' }}
+          </div>
+
+          <!-- DISABLED -->
+          <div *ngIf="isDisabled()" class="notice disabled-notice">
+            This drive is {{ drive.driveStatus?.statusName }}. Applications closed.
+          </div>
+
+          <!-- ONLINE -->
+          <ng-container *ngIf="isOnline() && !isDisabled()">
+            <div class="day-block" *ngFor="let day of drive.driveDays || []">
+              <div class="day-label">{{ getDate(day) }}</div>
+
+              <div class="slot-grid">
+                <label class="checkbox-row" *ngFor="let slot of day.slots || []">
+                  <input type="checkbox"
+                    [checked]="isSelected(slot, getDate(day))"
+                    (change)="toggleSlot(slot, getDate(day))" />
+                  <span>{{ slot.startTime }} – {{ slot.endTime }}</span>
+                </label>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- OFFLINE -->
+          <ng-container *ngIf="!isOnline() && !isDisabled()">
+            <div class="day-block">
+              <label class="checkbox-row" *ngFor="let day of drive.driveDays || []">
+                <input type="checkbox"
+                  [checked]="selectedDates.includes(getDate(day))"
+                  (change)="toggleDate(getDate(day))" />
+                <span>{{ getDate(day) }}</span>
+              </label>
+            </div>
+          </ng-container>
+
+          <!-- SUBMIT -->
+          <button *ngIf="!drive.alreadyApplied && !isDisabled()"
+            class="action-btn submit-btn"
+            [disabled]="!canSubmit || submitting"
+            (click)="apply()">
+            {{ submitting ? 'Submitting...' : '✓ Submit Availability' }}
+          </button>
+
+          <!-- UPDATE + DELETE -->
+          <div *ngIf="drive.alreadyApplied && !isDisabled()" class="already-block">
+            <div class="notice applied-notice">✓ You have already submitted.</div>
+
+            <button class="action-btn update-btn"
+              [disabled]="!canSubmit || submitting || deleting"
+              (click)="update()">
+              {{ submitting ? 'Updating...' : '↻ Update Availability' }}
+            </button>
+
+            <button class="action-btn delete-btn"
+              [disabled]="deleting || submitting"
+              (click)="deleteAvailability()">
+              {{ deleting ? 'Deleting...' : '🗑 Delete Availability' }}
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</ng-template>

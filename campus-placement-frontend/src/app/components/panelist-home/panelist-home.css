@@ -1,0 +1,104 @@
+.home-container {
+  min-height: 100vh;
+  padding: var(--ui-space-page-y) var(--ui-space-page-x);
+  font-family: var(--ui-font-family);
+  background: var(--ui-bg);
+}
+
+.hero {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  padding: 24px 28px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow), var(--ui-ring);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--ui-title-size);
+  font-weight: 900;
+  color: var(--ui-primary);
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-text-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--ui-surface) 0%, var(--ui-surface-soft) 100%);
+  border-radius: var(--ui-radius-lg);
+  padding: 24px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  border: 1px solid var(--ui-border-strong);
+  box-shadow: 0 8px 22px rgba(15, 42, 68, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ui-primary-2);
+  box-shadow: 0 18px 36px rgba(15, 108, 189, 0.16);
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 0 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--ui-primary-2), var(--ui-primary));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 8px 20px rgba(15, 108, 189, 0.24);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ui-text);
+  font-weight: 800;
+  text-align: center;
+}
+
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ui-text-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 18px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+}

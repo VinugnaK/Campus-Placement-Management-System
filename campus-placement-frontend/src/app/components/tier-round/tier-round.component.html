@@ -1,0 +1,151 @@
+<div class="form-page">
+  <div class="panel">
+    <div class="panel-header">
+      <div class="title">TIER ROUND MANAGEMENT</div>
+    </div>
+
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab"
+                [class.active]="activeTab === 'rounds'"
+                (click)="switchTab('rounds')">
+          Rounds
+        </button>
+
+        <button class="tab"
+                [class.active]="activeTab === 'mapping'"
+                (click)="switchTab('mapping')">
+          Tier-Rounds
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'rounds'">
+      <div class="search-toolbar">
+        <div class="search-box">
+          <input type="text"
+                 [(ngModel)]="roundSearchText"
+                 placeholder="Search rounds by name" />
+        </div>
+
+        <button class="btn confirm"
+                type="button"
+                (click)="openCreateRoundForm()">
+          + Add Round
+        </button>
+      </div>
+
+      <div class="input-section" *ngIf="showRoundForm">
+        <div class="field">
+          <input type="text"
+                 [(ngModel)]="newRoundName"
+                 placeholder="Enter round name" />
+        </div>
+
+        <button class="btn confirm"
+                (click)="editMode ? updateRound() : createRound()">
+          {{ editMode ? 'Update' : 'Add' }}
+        </button>
+
+        <button class="btn cancel"
+                (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="row" *ngFor="let round of filteredRounds; let i = index">
+          <div class="left">
+            <div class="number">{{ i + 1 }}</div>
+            <div class="text">{{ round.roundName }}</div>
+          </div>
+          <div class="right">
+            <button class="btn cancel" (click)="editRound(round)">✎</button>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="filteredRounds.length === 0">
+          No rounds match your search
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'mapping'">
+      <div class="search-toolbar">
+        <div class="search-box">
+          <input type="text"
+                 [(ngModel)]="tierSearchText"
+                 placeholder="Search tiers by tier or round name" />
+        </div>
+
+        <button class="btn confirm" (click)="openCreateTierPanel()">+ Create Tier</button>
+      </div>
+
+      <div class="input-section" *ngIf="showCreateTierPanel">
+        <div class="field">
+          <input type="number"
+                 [(ngModel)]="newTierNumber"
+                 placeholder="Enter Tier Number" />
+        </div>
+
+        <button class="btn confirm" (click)="createTier()">Create</button>
+        <button class="btn cancel" (click)="closeCreateTierPanel()">Cancel</button>
+      </div>
+
+      <div class="tier-container">
+        <div class="tier-card" *ngFor="let tier of filteredTierRounds">
+          <div class="tier-header">
+            <div>Tier {{ tier.tierNumber }}</div>
+            <div class="right">
+              <span class="count">Rounds: {{ tier.rounds.length }}</span>
+              <span class="delete-icon" (click)="deleteTier(tier.tierId)">🗑️</span>
+            </div>
+          </div>
+
+          <div class="tier-body">
+            <div class="add-round-row">
+              <button class="btn cancel" (click)="openAddRound(tier.tierId)">+ Add Round</button>
+            </div>
+
+            <div class="add-round-dropdown" *ngIf="selectedTierId === tier.tierId">
+              <select [(ngModel)]="selectedRoundIdForTier">
+                <option [ngValue]="null">Select Round</option>
+                <option *ngFor="let r of rounds" [ngValue]="r.id">{{ r.roundName }}</option>
+              </select>
+              <button class="btn confirm" (click)="addRoundToTier()">Add</button>
+            </div>
+
+            <div *ngIf="tier.rounds && tier.rounds.length > 0" class="round-list">
+              <div class="round-item"
+                   *ngFor="let r of tier.rounds"
+                   draggable="true"
+                   [class.dragging]="draggedRoundId === r.tierRoundId"
+                   [class.drag-over]="dragOverRoundId === r.tierRoundId"
+                   (dragstart)="onDragStart(r)"
+                   (dragend)="onDragEnd()"
+                   (dragover)="onDragOver($event, r)"
+                   (drop)="onDrop($event, tier, r)">
+                <div class="drag-handle" title="Drag to reorder">::</div>
+                <div class="left">
+                  <span class="order">{{ r.roundOrder }}</span>
+                  <span class="name">{{ r.roundName }}</span>
+                </div>
+                <div class="right">
+                  <span class="delete-icon" (click)="deleteRoundFromTier(tier.tierId, r)">🗑️</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="empty" *ngIf="!tier.rounds || tier.rounds.length === 0">
+              No rounds available
+            </div>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="filteredTierRounds.length === 0">
+          No tiers match your search
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

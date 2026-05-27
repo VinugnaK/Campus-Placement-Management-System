@@ -1,0 +1,282 @@
+<div class="page">
+  <div class="page-header">
+    <div class="page-title">INTERVIEW MANAGEMENT</div>
+  </div>
+
+  <div class="content-wrapper content" [class.content-with-panel]="isSidePanelOpen">
+    <div *ngIf="selectedDrive" class="role-strip">
+      <button class="menu-btn" (click)="backToDrives()">&#8249;</button>
+      <button class="role-chip active" type="button">
+        Students <span class="count">{{ filteredInterviews.length }}</span>
+      </button>
+    </div>
+
+    <div class="search-row toolbar">
+      <div class="search-box search">
+        <span class="search-icon"></span>
+        <input
+          class="input search-input"
+          type="text"
+          [placeholder]="currentView === 'drives' ? 'Search by college, status, type, date...' : 'Search students...'"
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+        />
+      </div>
+    </div>
+
+    <div class="drives-area board">
+      <div *ngIf="loading" class="empty">Loading...</div>
+
+      <div *ngIf="!loading && error" class="empty error-text">{{ error }}</div>
+
+      <div *ngIf="!loading && !error && currentView === 'drives' && pagedDrives.length > 0" class="drive-container employee-grid">
+        <div
+          class="employee-card drive-card"
+          *ngFor="let drive of pagedDrives; let i = index"
+          (click)="openDrive(drive)"
+        >
+          <div class="drive-card-top">
+            <div class="employee-index">
+              {{ i + 1 }}
+            </div>
+
+            <div class="employee-main">
+              <div class="employee-name">{{ getDriveCollegeLabel(drive) }}</div>
+            </div>
+
+            <div class="employee-tags drive-mode badges">
+              <span
+                class="tag badge"
+                [class.mode-online]="drive.driveType === 'ONLINE'"
+                [class.mode-offline]="drive.driveType === 'OFFLINE'"
+              >
+                {{ drive.driveType || '-' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="meta drive-meta">
+            <div><span class="meta-label">Status:</span> {{ getDriveStatusText(drive) }}</div>
+            <div>{{ drive.startDate }} - {{ drive.endDate }}</div>
+          </div>
+
+          <div class="employee-actions drive-actions">
+            <div class="applied-count"><span class="meta-label">Panelists Applied:</span> {{ drive.appliedCount }}</div>
+            <button class="icon-btn primary-btn apply-btn drive-view-btn" type="button">View</button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && !error && currentView === 'students' && pagedInterviews.length > 0" class="drive-container employee-grid">
+        <div
+          class="employee-card student-card"
+          *ngFor="let item of pagedInterviews"
+        >
+          <div class="card-top">
+            <div class="badges">
+              <span class="tag role-recruiter badge mode-online" *ngIf="hasVisibleTier(item)">Tier {{ item.collegeTier }}</span>
+            </div>
+          </div>
+
+          <div class="card-main">
+            <div class="employee-initials drive-num recruiter" [style.background]="getAvatarColor(item.studentName)">
+              {{ getInitials(item.studentName) }}
+            </div>
+
+            <div class="employee-main">
+              <div class="employee-name colleges">{{ item.studentName }}</div>
+              <div class="employee-bu">{{ item.collegeName }}</div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div *ngIf="hasVisibleRound(item)"><span class="meta-label">Round:</span> {{ item.currentRound }}</div>
+            <div *ngIf="hasVisibleDriveStatus(item)"><span class="meta-label">Status:</span> {{ getDriveStatusLabel(item) }}</div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="employee-actions stacked-actions">
+            <button class="icon-btn apply-btn secondary-btn" type="button" (click)="openProfile(item.studentId); $event.stopPropagation()">View Profile</button>
+            <button
+              class="icon-btn apply-btn"
+              type="button"
+              [disabled]="!canAssignMarks(item)"
+              (click)="openAssignMarks(item); $event.stopPropagation()"
+            >
+              Assign Marks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && !error && currentView === 'drives' && pagedDrives.length === 0" class="empty">
+        No drives found.
+      </div>
+
+      <div *ngIf="!loading && !error && currentView === 'students' && pagedInterviews.length === 0" class="empty">
+        No students found for this drive.
+      </div>
+    </div>
+
+    <div class="pagination" *ngIf="!loading && totalPages > 1">
+      <button class="page-circle" (click)="prevPage()" [disabled]="currentPage === 1">&#8249;</button>
+      <div class="page-pill">{{ currentPage }}</div>
+      <span class="of-text">of {{ totalPages }}</span>
+      <button class="next-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">Next &#8250;</button>
+    </div>
+  </div>
+
+  <div class="sidepanel" *ngIf="isSidePanelOpen">
+    <div class="side-top">
+      <button class="backbtn" (click)="closeSidePanel()">&#171;</button>
+    </div>
+
+    <ng-container *ngIf="sidePanelView === 'profile'">
+      <div *ngIf="profileLoading" class="side-body">
+        <div class="empty">Loading profile...</div>
+      </div>
+
+      <div *ngIf="profileError && !profileLoading" class="side-body">
+        <div class="empty error-text">{{ profileError }}</div>
+      </div>
+
+      <ng-container *ngIf="selectedStudent && !profileLoading && !profileError">
+        <div class="side-card">
+          <div class="side-card-title view-card-title">
+            <div class="side-profile">
+              <div class="side-avatar recruiter" [style.background]="getAvatarColor(getFullName())">
+                {{ getInitials(getFullName()) }}
+              </div>
+
+              <div class="side-text">
+                <div class="side-name">{{ getFullName() }}</div>
+                <div class="side-sub">{{ selectedStudent.collegeName }}</div>
+
+                <div class="side-tag-row">
+                  <span class="tag role-recruiter">Tier {{ selectedStudent.collegeTier }}</span>
+                  <span class="tag level">{{ selectedStudent.courseName }}</span>
+                  <span class="tag level">{{ selectedStudent.streamName }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-stats">
+              <div class="stat">
+                <div class="stat-label">CGPA</div>
+                <div class="stat-value">{{ selectedStudent.cgpa }}</div>
+              </div>
+
+              <div class="stat">
+                <div class="stat-label">Backlogs</div>
+                <div class="stat-value">{{ selectedStudent.currentBacklogs }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-body">
+          <ng-container *ngIf="getFirstScores() as scores">
+            <div class="info-box">
+              <div class="info-label">Written Test Scores</div>
+              <div class="score-row">
+                <div class="score-chip">Logical {{ scores.logicalScore }}</div>
+                <div class="score-chip">Aptitude {{ scores.aptitudeScore }}</div>
+                <div class="score-chip">Numerical {{ scores.numericalScore }}</div>
+              </div>
+            </div>
+          </ng-container>
+
+          <div class="info-box">
+            <div class="info-label">Email</div>
+            <div class="info-value">{{ selectedStudent.email }}</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Phone Number</div>
+            <div class="info-value">{{ selectedStudent.phoneNumber }}</div>
+          </div>
+
+          <div class="info-box">
+            <div class="info-label">Resume</div>
+            <div class="info-value">{{ selectedStudent.resumeLink || '-' }}</div>
+          </div>
+
+          <div class="activity-title-main">Interview Timeline</div>
+
+          <div class="activity-card" *ngFor="let round of selectedStudent.interviewTimeline">
+            <div class="activity-left">
+              <div class="activity-title">{{ round.roundName }}</div>
+              <div class="activity-sub">{{ round.interviewerName || 'Interviewer not assigned' }}</div>
+              <div class="activity-sub">{{ round.feedback || 'No feedback yet' }}</div>
+            </div>
+            <div class="activity-time">{{ round.status }}</div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="sidePanelView === 'assign-marks'">
+      <div class="side-card">
+        <div class="side-card-title form-card-title">
+          <div class="form-panel-title">ASSIGN WRITTEN TEST MARKS</div>
+        </div>
+      </div>
+
+      <div class="side-body">
+        <div class="info-box">
+          <div class="info-label">Student</div>
+          <div class="info-value">{{ marksStudentName }}</div>
+        </div>
+
+        <div *ngIf="marksLoading" class="empty">Checking existing marks...</div>
+
+        <ng-container *ngIf="!marksLoading">
+          <div class="alert-box warning-box" *ngIf="marksHasExisting">
+            Marks have already been assigned and cannot be changed.
+          </div>
+
+          <div class="alert-box success-box" *ngIf="marksSubmitSuccess">
+            Marks submitted successfully.
+          </div>
+
+          <div class="form-grid" *ngIf="!marksLoading && !marksHasExisting && !marksError">
+            <label>Aptitude</label>
+            <input class="input soft" type="number" min="0" max="100" [(ngModel)]="aptitude" placeholder="0 - 100" />
+
+            <label>Logical</label>
+            <input class="input soft" type="number" min="0" max="100" [(ngModel)]="logical" placeholder="0 - 100" />
+
+            <label>Numerical</label>
+            <input class="input soft" type="number" min="0" max="100" [(ngModel)]="numerical" placeholder="0 - 100" />
+          </div>
+
+          <div class="info-box" *ngIf="!marksLoading && !marksHasExisting && !marksError">
+            <div class="info-label">Total</div>
+            <div class="info-value">{{ marksTotal }} / 300</div>
+          </div>
+
+          <div class="info-box" *ngIf="!marksLoading && !marksHasExisting && !marksError">
+            <div class="info-label">Percentage</div>
+            <div class="info-value">{{ marksPercentage }}%</div>
+          </div>
+
+          <div class="alert-box error-box" *ngIf="marksError">{{ marksError }}</div>
+        </ng-container>
+      </div>
+
+      <div class="side-footer">
+        <button class="btn ghost" type="button" (click)="closeSidePanel()">Close</button>
+        <button
+          class="btn confirm"
+          type="button"
+          *ngIf="!marksHasExisting"
+          [disabled]="marksLoading || !!marksError || !marksValid || marksSubmitting"
+          (click)="submitMarks()"
+        >
+          {{ marksSubmitting ? 'Submitting...' : 'Submit Marks' }}
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</div>

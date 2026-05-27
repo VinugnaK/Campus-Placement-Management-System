@@ -1,0 +1,172 @@
+<div class="page">
+  <div class="topbar">
+    <div class="title">JOB MANAGEMENT</div>
+
+   
+  </div>
+
+  <div class="content">
+    <div class="toolbar">
+      <div class="search">
+        <span class="search-icon"></span>
+        <input
+          class="input search-input"
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search job..."
+        />
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="btn ghost" (click)="toggleFilters()">Filters</button>
+        <button class="btn small" (click)="openAddPanel()">+ ADD JOB</button>
+      </div>
+    </div>
+
+    <div class="filter-panel" *ngIf="showFilterPanel">
+      <div class="filter-title">Filter by Tier</div>
+
+      <label class="fopt">
+        <input
+          type="radio"
+          name="tierFilter"
+          [checked]="selectedTierFilter === null"
+          (change)="setTierFilter(null)"
+        />
+        All
+      </label>
+
+      <label class="fopt">
+        <input
+          type="radio"
+          name="tierFilter"
+          [checked]="selectedTierFilter === 1"
+          (change)="setTierFilter(1)"
+        />
+        Tier 1
+      </label>
+
+      <label class="fopt">
+        <input
+          type="radio"
+          name="tierFilter"
+          [checked]="selectedTierFilter === 2"
+          (change)="setTierFilter(2)"
+        />
+        Tier 2
+      </label>
+
+      <label class="fopt">
+        <input
+          type="radio"
+          name="tierFilter"
+          [checked]="selectedTierFilter === 3"
+          (change)="setTierFilter(3)"
+        />
+        Tier 3
+      </label>
+
+      <div class="filter-actions">
+        <button class="btn ghost" (click)="clearTierFilter()">Clear</button>
+        <button class="btn ghost" (click)="showFilterPanel = false">Close</button>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="job-grid">
+        <button
+          class="job-pill"
+          *ngFor="let job of filteredJobs"
+          (click)="openEditPanel(job)"
+          type="button"
+        >
+          <div class="pill-line"></div>
+          <div class="pill-title">{{ job.jobRole }}</div>
+          <div class="pill-sub">Tier {{ job.tier }}</div>
+          <div class="pill-sub">{{ getEmployeeName(job.employeeId) }}</div>
+        </button>
+
+        <div class="empty" *ngIf="filteredJobs.length === 0">
+          No jobs found.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidepanel" *ngIf="showPanel">
+    <div class="side-top">
+      <button class="backbtn" (click)="cancel()">«</button>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-title">
+        {{ isEditMode ? (job.jobRole || 'Edit Job') : 'Add New Job' }}
+      </div>
+    </div>
+
+    <div class="side-body">
+      <div class="side-form">
+       <label>Job Title</label>
+
+<input
+  *ngIf="!isEditMode"
+  class="input soft"
+  type="text"
+  [(ngModel)]="job.jobRole"
+/>
+
+<input
+  *ngIf="isEditMode"
+  class="input soft"
+  type="text"
+  [value]="job.jobRole"
+  readonly
+/>
+
+        <label>Employee</label>
+<input
+  class="input soft"
+  type="text"
+  [value]="loggedInRecruiter?.name || ''"
+  readonly
+/>
+
+        <label>Tier</label>
+        <div class="tier-box">
+          <label class="tier-item" *ngFor="let t of tiers">
+            <input
+              type="radio"
+              name="jobTier"
+              [checked]="job.tier === t"
+              (change)="selectTier(t)"
+            />
+            <span>Tier {{ t }}</span>
+          </label>
+        </div>
+
+        <div class="error-msg" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <div class="success-msg" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+
+        <button
+          class="btn danger"
+          *ngIf="isEditMode && job.id"
+          (click)="deleteJob(job.id)"
+        >
+          Delete Job
+        </button>
+      </div>
+    </div>
+
+    <div class="side-footer">
+      <button class="btn cancel" (click)="cancel()">Cancel</button>
+      <button class="btn confirm" (click)="saveJob()">
+        {{ isEditMode ? 'Save' : 'Confirm' }}
+      </button>
+    </div>
+  </div>
+</div>

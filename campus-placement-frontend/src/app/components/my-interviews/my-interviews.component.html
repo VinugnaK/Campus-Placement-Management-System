@@ -1,0 +1,165 @@
+<div class="page">
+  <div class="page-header">
+    <div class="header-row">
+      <h2>MY INTERVIEWS</h2>
+    </div>
+  </div>
+
+  <div class="main-wrapper" [class.panel-open]="showDetailsPanel">
+    <div class="content-area">
+      <div class="toolbar">
+        <div class="count-card">
+          <div class="count-number">{{ filteredInterviews.length }}</div>
+          <div class="count-label">Total Interviews</div>
+        </div>
+
+        <div class="toolbar-right">
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search"
+            [(ngModel)]="searchText"
+            (input)="applyFilters()"
+          />
+
+          <button class="tool-btn" type="button">Filter</button>
+          <button class="tool-btn" type="button" (click)="exportCsv()">Export</button>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="state-box error-box">
+        {{ errorMessage }}
+      </div>
+
+      <div class="cards-wrap drive-grid" *ngIf="paginatedInterviews.length > 0">
+        <div class="interview-card" *ngFor="let item of paginatedInterviews">
+          <div class="left-badge">
+            {{ item.studentName?.charAt(0) || '-' }}
+          </div>
+
+          <div class="card-content">
+            <div class="top-row">
+              <div class="college-text">{{ item.studentName }}</div>
+              <div class="type-pill">{{ getInterviewMode(item) }}</div>
+            </div>
+
+            <div class="status-row">
+              <span class="status-label">Status:</span>
+              <span class="status-value">{{ item.interviewStatus || 'N/A' }}</span>
+            </div>
+
+            <div class="date-row">
+              {{ formatDate(item.date) }}, {{ formatTimeRange(item) }}
+            </div>
+
+            <div class="meta-note">
+              <div><strong>Round:</strong> {{ item.roundName || '-' }}</div>
+              <div><strong>College:</strong> {{ item.collegeName || '-' }}</div>
+              <div><strong>Email:</strong> {{ item.email || '-' }}</div>
+            </div>
+
+            <div class="footer-row">
+              <span class="applied-count">{{ getInterviewMode(item) }}</span>
+              <button class="view-btn" (click)="viewFeedback(item)">View Feedback</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && !errorMessage && paginatedInterviews.length === 0" class="state-box">
+        No interviews found.
+      </div>
+
+      <div class="pagination" *ngIf="filteredInterviews.length > 0">
+        <button class="page-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+          &#8249;
+        </button>
+
+        <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+          &#8250;
+        </button>
+      </div>
+    </div>
+
+    <div class="details-panel" *ngIf="showDetailsPanel">
+      <div class="panel-top">
+        <button class="back-btn" (click)="closePanel()">&#171;</button>
+        <div class="panel-title-box">Interview Details</div>
+      </div>
+
+      <div class="panel-body">
+        <div *ngIf="feedbackLoading" class="state-box">
+          Please wait...
+        </div>
+
+        <div *ngIf="!feedbackLoading && selectedInterview" class="feedback-box">
+          <label>Student Name</label>
+          <input
+            type="text"
+            [value]="getPanelStudentName()"
+            readonly
+          />
+
+          <label>College Name</label>
+          <input
+            type="text"
+            [value]="getPanelCollegeName()"
+            readonly
+          />
+
+          <label>Round</label>
+          <input
+            type="text"
+            [value]="getPanelRound()"
+            readonly
+          />
+
+          <label>Email</label>
+          <input
+            type="text"
+            [value]="getPanelEmail()"
+            readonly
+          />
+
+          <label>Mode</label>
+          <input
+            type="text"
+            [value]="getPanelMode()"
+            readonly
+          />
+
+          <label>Interview Date</label>
+          <input
+            type="text"
+            [value]="getPanelInterviewDate()"
+            readonly
+          />
+
+          <label>Interview Slot</label>
+          <input
+            type="text"
+            [value]="getPanelInterviewSlot()"
+            readonly
+          />
+
+          <label>Interview Status</label>
+          <input
+            type="text"
+            [value]="getPanelStatus()"
+            readonly
+          />
+
+          <label>Tech skill recommendation</label>
+          <input
+            type="text"
+            [value]="getPanelTechRecommendation()"
+            readonly
+          />
+
+          <label>Feedback</label>
+          <textarea readonly>{{ getPanelFeedback() }}</textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

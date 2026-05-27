@@ -1,0 +1,133 @@
+<div class="details-page">
+  <div *ngIf="error" class="state-box error">{{ error }}</div>
+
+  <ng-container *ngIf="detail">
+    <div class="hero" [ngClass]="mode.toLowerCase()">
+      <div class="hero-top">
+        <div class="hero-badge">{{ driveId }}</div>
+
+        <div class="hero-main">
+          <div class="title-row">
+            <div>
+              <div class="mode">{{ mode }} DRIVE</div>
+              <div class="date-row">
+                {{ detail.startDate }} - {{ detail.endDate }}
+              </div>
+            </div>
+
+            <div class="status-pill">{{ status }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="left-column">
+        <section class="card">
+          <h3>College / Colleges</h3>
+
+          <ng-container *ngIf="isOnline">
+            <div class="college-item" *ngFor="let c of onlineColleges">
+              <div class="primary-line">{{ c.collegeName }}</div>
+              <div class="secondary-line">{{ c.location }}</div>
+              <div class="meta-chip">Tier {{ c.tier || '-' }}</div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="isOffline && offlineCollege">
+            <div class="college-item">
+              <div class="primary-line">{{ offlineCollege.collegeName }}</div>
+              <div class="secondary-line">{{ offlineCollege.location }}</div>
+              <div class="meta-chip">Tier {{ offlineCollege.tier || '-' }}</div>
+            </div>
+          </ng-container>
+        </section>
+
+        <section class="card">
+          <h3>Jobs Added</h3>
+
+          <div class="job-box" *ngFor="let job of jobs">
+            <div class="job-title">{{ job.jobTitle }}</div>
+
+            <div class="details-grid">
+              <div><span>Stream</span><strong>{{ getJobStreamName(job) || '-' }}</strong></div>
+              <div>
+                <span>Courses</span>
+                <strong>{{ getJobCourseNames(job).join(', ') || '-' }}</strong>
+              </div>
+              <div><span>Package</span><strong>{{ job.package }}</strong></div>
+              <div><span>Min CGPA</span><strong>{{ job.minCgpa }}</strong></div>
+              <div><span>10th %</span><strong>{{ job.min10thPercent }}%</strong></div>
+              <div><span>12th %</span><strong>{{ job.min12thPercent }}%</strong></div>
+              <div><span>Backlogs</span><strong>{{ job.maxBacklogs }}</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Panelist Requirement By Day</h3>
+
+          <div class="day-box" *ngFor="let p of panelistDays">
+            <div class="day-title">{{ p.date }}</div>
+
+            <div class="stats-grid">
+              <div class="stat-pill">
+                <span>HR</span>
+                <strong>{{ p.panelistRequirement.hrApplied }} / {{ p.panelistRequirement.hrRequired }}</strong>
+              </div>
+
+              <div class="stat-pill">
+                <span>Technical</span>
+                <strong>{{ p.panelistRequirement.technicalApplied }} / {{ p.panelistRequirement.technicalRequired }}</strong>
+              </div>
+
+              <div class="stat-pill">
+                <span>G13</span>
+                <strong>{{ p.panelistRequirement.g13Applied }} / {{ p.panelistRequirement.g13Required }}</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="right-column">
+        <section class="card" *ngIf="isOnline">
+          <h3>Drive Day Slots</h3>
+
+          <div class="day-box" *ngFor="let ds of driveDaySlots">
+            <div class="day-title">{{ ds.driveDay.driveDate }}</div>
+
+            <div class="slot-pill" *ngFor="let s of ds.slots">
+              {{ s.startTime }} - {{ s.endTime }}
+            </div>
+          </div>
+        </section>
+
+        <section class="card" *ngIf="isOnline">
+          <h3>Online Slot Assignments</h3>
+
+          <div class="day-box" *ngFor="let os of onlineSlots">
+            <div class="primary-line">{{ os.employeeName }}</div>
+            <div class="secondary-line">{{ os.role }}</div>
+            <div class="slot-pill">{{ os.date }} | {{ os.startTime }} - {{ os.endTime }}</div>
+          </div>
+        </section>
+
+        <section class="card" *ngIf="isOffline">
+          <h3>Panelist Availability</h3>
+
+          <div class="day-box" *ngFor="let pa of offlineAvailability">
+            <div class="primary-line">{{ getEmployeeName(pa) }}</div>
+            <div class="secondary-line">Role: {{ pa.role }}</div>
+            <div class="slot-pill">Dates: {{ pa.availableDates.join(', ') }}</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="bottom-actions">
+  <button type="button" class="back-btn" (click)="back()">Back</button>
+  <button type="button" class="edit-btn" (click)="editDrive()">Edit</button>
+</div>
+  </ng-container>
+</div>

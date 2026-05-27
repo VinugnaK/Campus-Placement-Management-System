@@ -1,0 +1,20 @@
+<div class="reports-container">
+  <button class="back-button" (click)="backToHome()">&larr; Back</button>
+
+  <h2>Submit a Report</h2>
+
+  <div class="report-form">
+    <input type="text" [(ngModel)]="issueType" placeholder="Enter Issue Type" />
+    <textarea [(ngModel)]="description" rows="6" placeholder="Describe the issue in detail"></textarea>
+    <button class="submit-btn" (click)="submitReport()">Submit Report</button>
+  </div>
+
+  <div class="previous-reports">
+    <h3>Previous Reports</h3>
+    <div *ngFor="let report of previousReports" class="report-card">
+      <p><strong>{{ report.type }}</strong></p>
+      <p>{{ report.description }}</p>
+      <p>Submitted Date: {{ report.date }} | Status: {{ report.status }}</p>
+    </div>
+  </div>
+</div>

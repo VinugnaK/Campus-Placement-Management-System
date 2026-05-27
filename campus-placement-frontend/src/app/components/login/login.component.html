@@ -1,0 +1,58 @@
+<div class="login-wrapper">
+  <div class="visual-section">
+    <div class="branding">
+      <h1>Campus Placement Management</h1>
+      <p>
+        Manage drives, students, recruiters, panelists, and interviews
+        in one place with a smooth and organized workflow.
+      </p>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="login-card">
+      <h2>Login</h2>
+      <p class="subtitle">Sign in to continue</p>
+
+      <form autocomplete="off" (submit)="$event.preventDefault(); login()">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          autocomplete="new-password"
+          placeholder="Enter your password"
+          (keyup.enter)="login()"
+        />
+      </div>
+
+      <p
+        *ngIf="errorMessage"
+        style="color: #dc2626; font-size: 0.95rem; margin-bottom: 1rem;"
+      >
+        {{ errorMessage }}
+      </p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+      </form>
+    </div>
+  </div>
+</div>

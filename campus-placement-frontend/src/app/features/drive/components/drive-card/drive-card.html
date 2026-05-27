@@ -1,0 +1,30 @@
+<div class="drive-card" [ngClass]="driveMode.toLowerCase()">
+  <div class="left-badge">
+    {{ index + 1 }}
+  </div>
+
+  <div class="card-content">
+    <div class="top-row">
+      <div class="college-text">{{ colleges }}</div>
+      <span class="type-pill" [ngClass]="driveMode.toLowerCase()">
+        {{ driveMode }}
+      </span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Status:</span>
+      <span class="status-value">{{ status }}</span>
+    </div>
+
+    <div class="date-row">
+      {{ drive.startDate }} - {{ drive.endDate }}
+    </div>
+
+    <div class="footer-row">
+      <span class="applied-count">Applied: {{ drive.appliedCount }}</span>
+      <button type="button" class="view-btn" (click)="onView()" [disabled]="resolving">
+        {{ resolving ? 'Opening...' : 'View' }}
+      </button>
+    </div>
+  </div>
+</div>

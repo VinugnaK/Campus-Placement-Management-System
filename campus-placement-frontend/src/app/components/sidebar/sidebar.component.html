@@ -1,0 +1,15 @@
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">CPS</div>
+    <div class="sidebar-title">Navigate</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      *ngFor="let item of visibleItems"
+      class="nav-link"
+      [routerLink]="item.path">
+      {{ item.label }}
+    </a>
+  </nav>
+</aside>

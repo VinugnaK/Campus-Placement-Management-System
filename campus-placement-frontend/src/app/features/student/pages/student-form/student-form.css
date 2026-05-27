@@ -1,0 +1,185 @@
+/* ===== PAGE BACKGROUND ===== */
+.form-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f8ff 0%, #eaf2ff 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ===== PANEL CARD ===== */
+.panel {
+  width: 100%;
+  max-width: 620px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 30px;
+
+  /* BLUE BORDER */
+  border: 2px solid #0F6CBD;
+
+  /* BLUE GLOW */
+  box-shadow:
+    0 10px 28px rgba(15, 42, 68, 0.10),
+    0 0 0 4px rgba(15,108,189,0.08);
+
+  transition: 0.25s ease;
+}
+
+.panel:hover {
+  border-color: #114A8B;
+  box-shadow:
+    0 14px 34px rgba(15, 42, 68, 0.15),
+    0 0 0 6px rgba(15,108,189,0.12);
+}
+
+/* ===== HEADER ===== */
+.panel-header {
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F2A44;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ===== STATES ===== */
+.state {
+  padding: 10px;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #114A8B;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.state.error {
+  background: #ffe5e5;
+  color: #c0392b;
+}
+
+/* ===== FORM ===== */
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== ROW LAYOUT ===== */
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.row.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ===== FIELD ===== */
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* LABEL */
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1b2b41;
+  margin-bottom: 6px;
+}
+
+/* INPUT */
+.field input {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #cfe0ff;
+  font-size: 14px;
+  background: white;
+  transition: 0.2s ease;
+}
+
+/* INPUT FOCUS */
+.field input:focus {
+  outline: none;
+  border-color: #0F6CBD;
+  box-shadow: 0 0 0 3px rgba(15,108,189,0.15);
+}
+
+/* ERROR TEXT */
+.err {
+  color: #d93025;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ===== BUTTON SECTION ===== */
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;     /* spacing between buttons */
+  margin-top: 20px;
+}
+
+/* BASE BUTTON */
+.btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: 0.25s ease;
+}
+
+/* CANCEL BUTTON */
+.btn.cancel {
+  background: #eef4ff;
+  color: #114A8B;
+  border: 1px solid #bcd3ff;
+}
+
+.btn.cancel:hover {
+  background: #dde9ff;
+  transform: translateY(-1px);
+}
+
+/* CONFIRM BUTTON */
+.btn.confirm {
+  background: linear-gradient(135deg, #0F6CBD, #114A8B);
+  color: white;
+  box-shadow: 0 6px 18px rgba(15,108,189,0.25);
+}
+
+.btn.confirm:hover {
+  background: linear-gradient(135deg, #0c5ea6, #0d3c73);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15,108,189,0.32);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  .panel {
+    padding: 20px;
+  }
+
+  .row.two {
+    grid-template-columns: 1fr;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+}

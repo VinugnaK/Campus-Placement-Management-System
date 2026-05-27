@@ -1,0 +1,19 @@
+<!-- LOGIN PAGE -->
+<div *ngIf="currentPage === 'login'">
+  <h2>Login</h2>
+  <input [(ngModel)]="username" placeholder="Username" />
+  <input [(ngModel)]="password" type="password" placeholder="Password" />
+  <button (click)="login()" [disabled]="isLoading">
+    {{ isLoading ? 'Loading...' : 'Login' }}
+  </button>
+</div>
+
+<!-- HOME PAGE -->
+<div *ngIf="currentPage === 'home'">
+  <h2>Home Page</h2>
+  <button (click)="goTo('drives')">Go to Drives</button>
+  <button (click)="goTo('login')">Logout</button>
+</div>
+
+<!-- DRIVE LIST PAGE -->
+<app-drive-list *ngIf="currentPage === 'drives'"></app-drive-list>

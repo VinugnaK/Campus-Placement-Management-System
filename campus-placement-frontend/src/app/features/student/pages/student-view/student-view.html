@@ -1,0 +1,112 @@
+<div class="view-page">
+
+  <div class="header">
+    <button class="back" (click)="backToList()">← Back</button>
+    <div class="title">Student Profile</div>
+  </div>
+
+  <div class="state" *ngIf="loading">Loading...</div>
+  <div class="state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+  <div class="panel" *ngIf="!loading && !errorMessage && student">
+
+    <div class="top">
+      <div class="avatar">
+        {{ initials(getFullName(student)) }}
+      </div>
+
+      <div class="meta">
+        <div class="name">
+          {{ getFullName(student) }}
+        </div>
+        <div class="sub">
+          <span class="pill">{{ student.batch || 'N/A' }}</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" (click)="editProfile()">Edit profile</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label>Resume Link</label>
+        <a *ngIf="student.resumeLink" [href]="student.resumeLink" target="_blank">{{ student.resumeLink }}</a>
+        <div class="muted" *ngIf="!student.resumeLink">N/A</div>
+      </div>
+
+      <div class="field">
+        <label>Stream</label>
+        <div class="value">{{ student.stream?.streamName || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Course</label>
+        <div class="value">{{ student.course?.courseName || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>College</label>
+        <div class="value">{{ student.college?.name || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <div class="value">{{ student.email || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Phone No</label>
+        <div class="value">{{ student.phoneNumber || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>10th Passing Year</label>
+        <div class="value">{{ student.tenthYearOfPassing ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>12th Passing Year</label>
+        <div class="value">{{ student.twelfthYearOfPassing ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>10th %</label>
+        <div class="value">{{ student.tenthPercent ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>12th %</label>
+        <div class="value">{{ student.twelfthPercent ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>CGPA</label>
+        <div class="value">{{ student.cgpa ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Current Backlogs</label>
+        <div class="value">{{ student.currentBacklogs ?? 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>DOB</label>
+        <div class="value">{{ student.dob || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Alternate Email</label>
+        <div class="value">{{ student.alternateEmail || 'N/A' }}</div>
+      </div>
+
+      <div class="field">
+        <label>Alternate Phone No</label>
+        <div class="value">{{ student.alternatePhone || 'N/A' }}</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

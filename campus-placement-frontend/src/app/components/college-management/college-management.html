@@ -1,0 +1,243 @@
+<div class="page">
+
+  <div class="topbar">
+    <div class="heading">COLLEGE MANAGEMENT</div>
+  </div>
+
+  <div class="filter-row">
+    <div class="f search-wide">
+      <input
+        [(ngModel)]="qName"
+        placeholder="Search college name..."
+        (input)="loadColleges()"
+      />
+    </div>
+
+    <button class="btn primary" (click)="openAdd()">+ Add College</button>
+  </div>
+
+  <div class="state error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="layout">
+
+    <div class="list">
+      <div class="list-card drive-list">
+
+        <div
+          class="college-card drive-card"
+          *ngFor="let c of paginatedColleges"
+          (click)="openView(c.id!)"
+          [class.active]="selected?.id === c.id"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="openView(c.id!)"
+        >
+          <div class="idbox left-badge">{{ initials(c.name) || 'ID' }}</div>
+
+          <div class="mid card-content">
+            <div class="top-row">
+              <div class="cname college-text">{{ c.name }}</div>
+            </div>
+
+            <div class="status-row">
+              <span class="status-label">Location:</span>
+              <span class="status-value">{{ c.location || 'NA' }}</span>
+            </div>
+
+            <div class="status-row">
+              <span class="status-label">Tier:</span>
+              <span class="status-value">{{ c.tier || 'NA' }}</span>
+            </div>
+
+           
+
+          
+
+            <div class="po" *ngIf="c.placementOfficer?.email">
+              {{ c.placementOfficer?.email }}
+            </div>
+
+            <div class="right footer-row">
+              <button class="mini view-btn" type="button" (click)="$event.stopPropagation(); openEdit(c)">
+                ✎
+              </button>
+              <button class="mini danger" type="button" (click)="$event.stopPropagation(); remove(c)">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="!loading && !colleges.length">No colleges found.</div>
+        <div class="state" *ngIf="loading">Loading...</div>
+      </div>
+
+      <div class="pagination" *ngIf="!loading && colleges.length > pageSize">
+        <div class="page-summary">
+          Showing {{ pageStart }}-{{ pageEnd }} of {{ colleges.length }}
+        </div>
+
+        <div class="page-controls">
+          <button class="page-btn nav" type="button" (click)="prevPage()" [disabled]="currentPage === 1">
+            &#8249;
+          </button>
+
+          <button
+            class="page-btn number"
+            type="button"
+            *ngFor="let page of pageNumbers"
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)">
+            {{ page }}
+          </button>
+
+          <button class="page-btn nav" type="button" (click)="nextPage()" [disabled]="currentPage === totalPages">
+            &#8250;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" *ngIf="mode || selected || loading">
+
+      <ng-container *ngIf="mode === 'view'">
+        <div class="panel-head">
+          <button class="btn ghost" (click)="resetPanel()">← Back</button>
+          <div class="panel-title">College Profile</div>
+        </div>
+
+        <div *ngIf="loading" class="empty small">Loading college profile...</div>
+
+        <ng-container *ngIf="!loading && selected">
+          <div class="hero">
+            <div class="hero-avatar">{{ initials(selected.name) }}</div>
+            <div class="hero-info">
+              <div class="hero-name">{{ selected.name }}</div>
+              <div class="hero-sub">
+                <span class="pill">{{ selected.location }}</span>
+                <span [class]="tierClass(selected.tier)">Tier {{ selected.tier }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Placement Officer Details</div>
+
+            <div class="info-card" *ngIf="selected.placementOfficer; else noPo">
+              <div class="row"><span>Name</span><b>{{ selected.placementOfficer.name }}</b></div>
+              <div class="row"><span>Email</span><b>{{ selected.placementOfficer.email }}</b></div>
+              <div class="row"><span>Phone</span><b>{{ selected.placementOfficer.phoneNumber }}</b></div>
+            </div>
+
+            <ng-template #noPo>
+              <div class="empty small">No placement officer found.</div>
+            </ng-template>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn danger" (click)="remove(selected)">Remove</button>
+            <button class="btn primary" (click)="openEdit(selected)">Edit</button>
+          </div>
+        </ng-container>
+      </ng-container>
+
+      <ng-container *ngIf="mode === 'add' || mode === 'edit'">
+        <div class="panel-head">
+          <button class="btn ghost" (click)="resetPanel()">← Back</button>
+          <div class="panel-title">
+            {{ mode === 'add' ? 'ADD NEW COLLEGE' : 'EDIT COLLEGE' }}
+          </div>
+        </div>
+
+        <form class="form" [formGroup]="form" (ngSubmit)="save()">
+
+          <div class="section">
+            <div class="section-title">Basic Details</div>
+
+            <div class="form-card">
+              <div class="frow">
+                <label>College Name</label>
+                <input formControlName="name" placeholder="Eg: IIT Madras" />
+              </div>
+
+              <div class="frow">
+                <label>Location</label>
+                <input formControlName="location" placeholder="Eg: Chennai" />
+              </div>
+
+              <div class="frow">
+                <label>Tier</label>
+                <input type="number" formControlName="tier" placeholder="Eg: 1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section" formGroupName="officer">
+            <div class="section-title">Placement Officer Details</div>
+
+            <div class="form-card">
+              <div class="frow">
+                <label>Name</label>
+                <input formControlName="name" placeholder="Eg: Prof. Sharma" />
+              </div>
+
+              <div class="frow">
+                <label>Email</label>
+                <input
+                  formControlName="email"
+                  placeholder="Eg: sharma@iit.edu"
+                  type="email"
+                  (blur)="normalizeOfficerEmail()"
+                />
+                <small
+                  class="err"
+                  *ngIf="officerForm.get('email')?.touched && officerForm.get('email')?.errors?.['required']"
+                >
+                  Email is required.
+                </small>
+                <small
+                  class="err"
+                  *ngIf="officerForm.get('email')?.touched && !officerForm.get('email')?.errors?.['required'] && officerForm.get('email')?.errors?.['pattern']"
+                >
+                  Enter a valid email address.
+                </small>
+              </div>
+
+              <div class="frow">
+                <label>Phone Number</label>
+                <input
+                  formControlName="phoneNumber"
+                  placeholder="Eg: 9123456789"
+                  type="text"
+                  maxlength="10"
+                  inputmode="numeric"
+                  (input)="normalizeOfficerPhone()"
+                />
+                <small
+                  class="err"
+                  *ngIf="officerForm.get('phoneNumber')?.touched && officerForm.get('phoneNumber')?.errors?.['required']"
+                >
+                  Phone number is required.
+                </small>
+                <small
+                  class="err"
+                  *ngIf="officerForm.get('phoneNumber')?.touched && !officerForm.get('phoneNumber')?.errors?.['required'] && officerForm.get('phoneNumber')?.errors?.['pattern']"
+                >
+                  Enter a valid 10-digit phone number.
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn danger" (click)="resetPanel()">Cancel</button>
+            <button type="submit" class="btn primary" [disabled]="loading">
+              {{ mode === 'add' ? 'Confirm' : 'Save Changes' }}
+            </button>
+          </div>
+        </form>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,342 @@
+<div class="schedule-page">
+  <div class="schedule-card">
+    <h2>{{ isEditMode ? 'EDIT DRIVE' : 'SCHEDULE NEW DRIVE' }}</h2>
+
+    <p *ngIf="loading" class="msg">Loading drive details...</p>
+    <p *ngIf="error" class="msg error">{{ error }}</p>
+    <p *ngIf="success" class="msg success">{{ success }}</p>
+
+    <div class="section">
+      <h3>Step 1: Basic Info</h3>
+
+      <div class="row two">
+        <div class="field">
+          <label>Start Date</label>
+          <input type="date" [(ngModel)]="startDate" />
+        </div>
+
+        <div class="field">
+          <label>End Date</label>
+          <input type="date" [(ngModel)]="endDate" />
+        </div>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label>Drive Type</label>
+          <select [(ngModel)]="driveType" [disabled]="isEditMode">
+            <option value="Online">Online</option>
+            <option value="Offline">Offline</option>
+          </select>
+        </div>
+
+        <div class="field" *ngIf="isEditMode">
+          <label>Drive Status</label>
+          <select [(ngModel)]="driveStatus">
+            <option *ngFor="let s of driveStatuses" [value]="s">
+              {{ s }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field" *ngIf="driveType === 'Offline'">
+          <label>College</label>
+
+          <ng-container *ngIf="isEditMode; else offlineAddBlock">
+            <input type="text" [value]="selectedCollegeSummary" disabled />
+          </ng-container>
+
+          <ng-template #offlineAddBlock>
+            <select [(ngModel)]="offlineCollegeId" (ngModelChange)="onCollegeSelectionChange()">
+              <option [ngValue]="null">Select College</option>
+              <option *ngFor="let c of colleges" [ngValue]="c.id">
+                {{ c.name }} ({{ c.location }}) - Tier {{ extractTierId(c.tier) }}
+              </option>
+            </select>
+          </ng-template>
+        </div>
+
+        <div class="field" *ngIf="driveType === 'Online'">
+          <label>Colleges</label>
+
+          <ng-container *ngIf="isEditMode; else onlineAddBlock">
+            <textarea rows="4" [(ngModel)]="selectedCollegeDisplay" disabled></textarea>
+          </ng-container>
+
+          <ng-template #onlineAddBlock>
+            <div class="college-dropdown-wrap" #collegeDropdownWrap>
+              <div class="college-dropdown-input" (click)="toggleCollegeDropdown()">
+                <span *ngIf="!onlineCollegeIds.length" class="placeholder">
+                  Search and select colleges
+                </span>
+                <span *ngIf="onlineCollegeIds.length">
+                  {{ selectedOnlineCollegeNames }}
+                </span>
+              </div>
+
+              <div class="college-dropdown-panel" *ngIf="showCollegeDropdown">
+                <input
+                  type="text"
+                  [(ngModel)]="collegeSearchTerm"
+                  placeholder="Search by college name, location, or tier" />
+
+                <div class="college-option-list">
+                  <div
+                    class="college-option"
+                    *ngFor="let c of filteredOnlineColleges"
+                    (click)="selectOnlineCollege(c.id)">
+                    {{ c.name }} ({{ c.location }}) - Tier {{ extractTierId(c.tier) }}
+                  </div>
+
+                  <div class="no-college" *ngIf="!filteredOnlineColleges.length">
+                    No colleges found
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="selected-college-chips" *ngIf="onlineCollegeIds.length">
+              <ng-container *ngFor="let c of colleges">
+                <span class="selected-chip" *ngIf="onlineCollegeIds.includes(c.id)">
+                  {{ c.name }}
+                  <button type="button" (click)="removeSelectedCollege(c.id); $event.stopPropagation()">×</button>
+                </span>
+              </ng-container>
+            </div>
+
+            <small class="hint">
+              Search and click colleges from dropdown. Only same-tier colleges can be selected.
+            </small>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h3>Jobs</h3>
+        <button type="button" class="mini-btn" (click)="addJob()">+ Add Job</button>
+      </div>
+
+      <div class="block" *ngFor="let job of jobs; let i = index">
+        <div class="row two">
+          <div class="field">
+            <label>Job Title</label>
+            <select [(ngModel)]="job.jobId" (ngModelChange)="onJobChange(i)">
+              <option [ngValue]="null">Select Job</option>
+              <option *ngFor="let opt of availableJobs" [ngValue]="opt.id">
+                {{ opt.jobRole }} (Tier {{ opt.tier }})
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Stream</label>
+            <select [(ngModel)]="job.streamName" (ngModelChange)="onStreamChange(i)">
+              <option value="">Select Stream</option>
+              <option *ngFor="let stream of streamOptions" [value]="stream">
+                {{ stream }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field course-field">
+          <label>Courses</label>
+          <div class="course-dropdown-wrap" [class.disabled]="!job.streamName">
+            <div
+              class="course-dropdown-trigger"
+              [class.disabled]="!job.streamName"
+              [class.open]="isCourseDropdownOpen(i)"
+              (click)="toggleCourseDropdown(i)">
+              <span [class.placeholder]="!job.courseNames?.length">
+                {{ getSelectedCourseSummary(job) }}
+              </span>
+              <span class="dropdown-arrow">{{ isCourseDropdownOpen(i) ? '▲' : '▼' }}</span>
+            </div>
+
+            <div class="course-dropdown-panel" *ngIf="isCourseDropdownOpen(i)">
+              <input
+                type="text"
+                [(ngModel)]="courseSearchTerms[i]"
+                placeholder="Search courses"
+                (click)="$event.stopPropagation()" />
+
+              <div class="course-option-list">
+                <label class="course-option" *ngFor="let course of getFilteredCourseOptions(i)">
+                  <input
+                    type="checkbox"
+                    [checked]="isCourseSelected(job, course)"
+                    (click)="$event.stopPropagation()"
+                    (change)="toggleJobCourse(job, course)"
+                  />
+                  <span>{{ course }}</span>
+                </label>
+
+                <div class="no-course" *ngIf="!getFilteredCourseOptions(i).length">
+                  No courses found
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="selected-course-chips" *ngIf="job.courseNames?.length">
+            <span class="selected-chip" *ngFor="let course of job.courseNames">
+              {{ course }}
+              <button type="button" (click)="toggleJobCourse(job, course); $event.stopPropagation()">×</button>
+            </span>
+          </div>
+
+          <small class="course-hint" *ngIf="!job.streamName">
+            Choose a stream first to enable course selection
+          </small>
+
+          <small class="course-hint" *ngIf="job.streamName && !job.courseNames?.length">
+            Select at least one course
+          </small>
+
+          <small class="course-hint error" *ngIf="isDuplicateCourseJob(i)">
+            Same course cannot be repeated for the same stream and job
+          </small>
+        </div>
+
+        <div class="row two">
+          <div class="field">
+            <label>Package (LPA)</label>
+            <input
+              type="text"
+              [(ngModel)]="job.package"
+              placeholder="Enter package in LPA" />
+          </div>
+
+          <div class="field">
+            <label>Min CGPA</label>
+            <input type="number" step="0.1" [(ngModel)]="job.minCgpa" />
+          </div>
+        </div>
+
+        <div class="row three">
+          <div class="field">
+            <label>10th %</label>
+            <input type="number" [(ngModel)]="job.min10thPercent" />
+          </div>
+
+          <div class="field">
+            <label>12th %</label>
+            <input type="number" [(ngModel)]="job.min12thPercent" />
+          </div>
+
+          <div class="field">
+            <label>Max Backlogs</label>
+            <input type="number" [(ngModel)]="job.maxBacklogs" />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="remove-btn"
+          *ngIf="jobs.length > 1"
+          (click)="removeJob(i)">
+          Remove Job
+        </button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <h3>Panelist Requirement By Day</h3>
+        <button type="button" class="mini-btn" (click)="addPanelistDay()">+ Add Day</button>
+      </div>
+
+      <div class="block" *ngFor="let day of panelistRequirement; let i = index">
+        <div class="field">
+          <label>Date</label>
+          <input type="date" [(ngModel)]="day.date" />
+        </div>
+
+        <div class="row three">
+          <div class="field">
+            <label>HR Required</label>
+            <input type="number" [(ngModel)]="day.panelistRequirement.hrRequired" />
+          </div>
+
+          <div class="field">
+            <label>Technical Required</label>
+            <input type="number" [(ngModel)]="day.panelistRequirement.technicalRequired" />
+          </div>
+
+          <div class="field">
+            <label>G13 Required</label>
+            <input type="number" [(ngModel)]="day.panelistRequirement.g13Required" />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="remove-btn"
+          *ngIf="panelistRequirement.length > 1"
+          (click)="removePanelistDay(i)">
+          Remove Day
+        </button>
+      </div>
+    </div>
+
+    <div class="section" *ngIf="driveType === 'Online'">
+      <div class="section-head">
+        <h3>Slots</h3>
+        <button type="button" class="mini-btn" (click)="addSlotDay()">+ Add Slot Day</button>
+      </div>
+
+      <div class="block" *ngFor="let slotDay of slots; let i = index">
+        <div class="field">
+          <label>Drive Date</label>
+          <input type="date" [(ngModel)]="slotDay.driveDay.driveDate" />
+        </div>
+
+        <div class="inner-block" *ngFor="let slot of slotDay.slots; let j = index">
+          <div class="row two">
+            <div class="field">
+              <label>Start Time</label>
+              <input type="time" [(ngModel)]="slot.startTime" />
+            </div>
+
+            <div class="field">
+              <label>End Time</label>
+              <input type="time" [(ngModel)]="slot.endTime" />
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="remove-btn"
+            *ngIf="slotDay.slots.length > 1"
+            (click)="removeSlot(i, j)">
+            Remove Slot
+          </button>
+        </div>
+
+        <div class="inline-actions">
+          <button type="button" class="mini-btn" (click)="addSlot(i)">+ Add Slot</button>
+          <button
+            type="button"
+            class="remove-btn"
+            *ngIf="slots.length > 1"
+            (click)="removeSlotDay(i)">
+            Remove Slot Day
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+      <button
+        type="button"
+        class="submit-btn"
+        [disabled]="submitting || loading"
+        (click)="submit()">
+        {{ submitting ? 'Saving...' : (isEditMode ? 'Update Drive' : 'Create Drive') }}
+      </button>
+    </div>
+  </div>
+</div>

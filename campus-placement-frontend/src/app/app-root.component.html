@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <app-header
+    *ngIf="showHeader"
+    [showMenuButton]="showMenuButton"
+    (menuToggle)="toggleSidebar()"></app-header>
+
+  <div class="app-body" [class.with-header]="showHeader">
+    <div
+      class="sidebar-backdrop"
+      *ngIf="showSidebar && sidebarOpen"
+      (click)="closeSidebar()"></div>
+
+    <div class="sidebar-drawer" [class.open]="showSidebar && sidebarOpen">
+      <app-sidebar *ngIf="showSidebar"></app-sidebar>
+    </div>
+
+    <main class="app-content" [class.with-sidebar]="showSidebar">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

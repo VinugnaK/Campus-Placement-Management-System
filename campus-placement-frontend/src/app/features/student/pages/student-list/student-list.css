@@ -1,0 +1,362 @@
+/* ===== PAGE BACKGROUND ===== */
+.student-page {
+  min-height: 100vh;
+  padding: 32px 50px;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(180deg, #f4f8ff 0%, #eaf2ff 100%);
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8e8e8;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f2a44;
+  letter-spacing: 0.4px;
+}
+
+/* ===== USER AREA ===== */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0f2a44;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.meta .name {
+  font-weight: 800;
+  font-size: 13px;
+  color: #0f2a44;
+}
+
+.meta .role {
+  font-size: 11px;
+  color: #4a6fa5;
+  margin-top: 1px;
+}
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid #dbe8ff;
+  border-radius: 20px;
+  background: #fbfdff;
+  box-shadow: 0 10px 24px rgba(15, 42, 68, 0.06);
+}
+
+/* SEARCH */
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 260px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #114a8b;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px 11px 42px;
+  border-radius: 16px;
+  border: 1.5px solid #cfe0ff;
+  background: #fff;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #13233b;
+  transition: 0.2s ease;
+}
+
+.search input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  box-shadow: 0 0 0 3px rgba(15, 108, 189, 0.15);
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* BASE BUTTON */
+.btn {
+  border: none;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  transition: 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* GHOST BUTTONS (Filters / Export / Import) */
+.btn.ghost {
+  background: #eef4ff;
+  color: #114a8b;
+  border: 1.5px solid #bcd3ff;
+}
+
+.btn.ghost:hover {
+  background: #dde9ff;
+  transform: translateY(-1px);
+}
+
+/* PRIMARY BUTTON (+ Add Student) */
+.btn.primary {
+  background: linear-gradient(135deg, #0f6cbd, #114a8b);
+  color: white;
+  box-shadow: 0 6px 18px rgba(15, 108, 189, 0.3);
+}
+
+.btn.primary:hover {
+  background: linear-gradient(135deg, #0c5ea6, #0d3c73);
+  transform: translateY(-1px);
+}
+
+/* DANGER BUTTON (Clear) */
+.btn.danger {
+  background: #ffeded;
+  color: #dc2626;
+  border: 1.5px solid #ffd0c9;
+}
+
+.btn.danger:hover {
+  background: #ffe3e3;
+}
+
+/* ===== FILTER PANEL ===== */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+  background: #fbfdff;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid #dbe8ff;
+  box-shadow: 0 10px 24px rgba(15, 42, 68, 0.05);
+}
+
+.filters input {
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #cfe0ff;
+  background: white;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.filters input:focus {
+  outline: none;
+  border-color: #0f6cbd;
+  box-shadow: 0 0 0 3px rgba(15, 108, 189, 0.15);
+}
+
+/* ===== STATES ===== */
+.state {
+  background: #fff;
+  border: 1px solid #dbe8ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-top: 8px;
+  font-weight: 600;
+  color: #0f2a44;
+}
+
+.state.error {
+  border-color: #ffb5b5;
+  background: #fff2f2;
+  color: #b00020;
+}
+
+/* ===== LIST ===== */
+.list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== STUDENT ROW (CARD) ===== */
+.student-row {
+  background: white;
+  border: 1px solid #e5efff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(15, 42, 68, 0.08);
+  transition: 0.2s ease;
+}
+
+.student-row:hover {
+  transform: translateY(-1px);
+  background: #f2f7ff;
+}
+
+/* LEFT SIDE */
+.left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.initials {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #dfe7ff;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #114a8b;
+}
+
+.info .name {
+  font-weight: 800;
+  color: #0f2a44;
+}
+
+.info .sub {
+  font-size: 12px;
+  color: #4a6fa5;
+  margin-top: 2px;
+}
+
+/* RIGHT SIDE */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* BATCH PILL */
+.pill {
+  background: linear-gradient(135deg, #0f6cbd, #114a8b);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ROW ACTIONS (View/Edit/Remove) */
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini {
+  border: 1px solid #cfe0ff;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 12px;
+  transition: 0.2s ease;
+  color: #114a8b;
+}
+
+.mini:hover {
+  background: #eef4ff;
+}
+
+.mini.danger {
+  border-color: #ffb5b5;
+  background: #fff2f2;
+  color: #c0392b;
+}
+
+.mini.danger:hover {
+  background: #ffe0e0;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 18px;
+  background: white;
+  border: 1px dashed #cfe0ff;
+  border-radius: 12px;
+  color: #5b6b7c;
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .student-page {
+    padding: 18px;
+  }
+
+  .search input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions .btn {
+    flex: 1 1 180px;
+  }
+
+  .student-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,135 @@
+<!-- HEADER -->
+<div class="page-header">
+  <div class="page-title">DRIVES</div>
+</div>
+
+<div class="content-wrapper">
+
+  <!-- TABS -->
+  <div class="top-bar">
+    <button class="tab-btn" [class.active]="!isMyDrives" (click)="loadAllDrives()">Drives</button>
+    <button class="tab-btn" [class.active]="isMyDrives" (click)="loadMyDrives()">My Drives</button>
+  </div>
+
+  <div class="search-row">
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <span class="search-icon"></span>
+    <input
+      type="text"
+      placeholder="Search drives..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+    />
+  </div>
+
+  <!-- FILTER BUTTON -->
+  <button class="action-btn" (click)="toggleFilters(); $event.stopPropagation()">
+    Filters
+  </button>
+
+  <!-- EXPORT -->
+  <button class="action-btn" (click)="exportToCSV()">Export</button>
+
+</div>
+ <div class="filter-backdrop" *ngIf="showFilters" (click)="showFilters = false"></div>
+  <div class="filter-panel" *ngIf="showFilters">
+
+  <div class="filter-group">
+    <label>Type</label>
+    <select [(ngModel)]="selectedType" (change)="applyFilters()">
+      <option value="">All</option>
+      <option value="ONLINE">Online</option>
+      <option value="OFFLINE">Offline</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label>Status</label>
+    <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+      <option value="">All</option>
+      <option value="SCHEDULED">Scheduled</option>
+      <option value="IN PROGRESS">In Progress</option>
+      <option value="CANCELLED">Cancelled</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+  </div>
+
+  <button class="action-btn" (click)="resetFilters()">Reset</button>
+
+</div>
+  <!-- DRIVES AREA -->
+  <div class="drives-area">
+    <div class="drive-container">
+
+      <div
+  class="drive-card"
+  *ngFor="let drive of pagedDrives; let i = index"
+  [class.disabled]="isDisabled(drive)"
+>
+
+        <!-- BADGES: status + mode -->
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge status-scheduled"  *ngIf="getStatus(drive) === 'SCHEDULED'">Scheduled</span>
+            <span class="badge status-progress"   *ngIf="getStatus(drive) === 'IN PROGRESS'">In Progress</span>
+            <span class="badge status-cancelled"  *ngIf="getStatus(drive) === 'CANCELLED'">Cancelled</span>
+            <span class="badge status-completed"  *ngIf="getStatus(drive) === 'COMPLETED'">Completed</span>
+
+            <span class="badge mode-online"  *ngIf="drive.driveType === 'ONLINE'">Online</span>
+            <span class="badge mode-offline" *ngIf="drive.driveType === 'OFFLINE'">Offline</span>
+          </div>
+        </div>
+
+        <!-- DRIVE NUMBER + COLLEGES -->
+        <div class="card-main">
+          <div class="drive-num">{{ i + 1 }}</div>
+          <div class="colleges">{{ getColleges(drive) }}</div>
+        </div>
+
+        <!-- META -->
+        <div class="meta">
+          <div><span class="meta-label">Dates</span> : {{ drive.startDate }} - {{ drive.endDate }}</div>
+          <div><span class="meta-label">Applied</span> : {{ drive.appliedCount }}</div>
+        </div>
+
+        <hr class="divider" />
+<button
+  class="apply-btn"
+  [disabled]="isDisabled(drive) || resolvingIndex === i"
+  (click)="viewDrive(drive, i)">
+  {{ resolvingIndex === i ? 'Opening...' : 'View and Apply' }}
+</button>
+
+      </div>
+
+    </div>
+  </div>
+<!-- PAGINATION -->
+<div class="pagination" *ngIf="totalPages > 1">
+
+  <button class="page-circle"
+    [disabled]="currentPage === 1"
+    (click)="goToPage(currentPage - 1)">
+    ‹
+  </button>
+
+  <button class="page-circle"
+    *ngFor="let p of pageNumbers"
+    [class.active]="currentPage === p"
+    (click)="goToPage(p)">
+    {{ p }}
+  </button>
+
+  <span class="of-text">of {{ totalPages }}</span>
+
+  <button class="next-btn"
+    [disabled]="currentPage === totalPages"
+    (click)="goToPage(currentPage + 1)">
+    Next ›
+  </button>
+
+</div>
+
+</div>

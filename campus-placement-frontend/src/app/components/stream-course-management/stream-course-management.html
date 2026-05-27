@@ -1,0 +1,109 @@
+<div class="form-page">
+  <div class="panel">
+    <div class="panel-header">
+      <div class="title">STREAM AND COURSE MANAGEMENT</div>
+    </div>
+
+    <div class="top-bar">
+      <div class="tabs">
+        <button class="tab" type="button" [class.active]="tab === 'stream'" (click)="setTab('stream')">
+          Stream
+        </button>
+        <button class="tab" type="button" [class.active]="tab === 'course'" (click)="setTab('course')">
+          Course
+        </button>
+      </div>
+    </div>
+
+    <div class="state" *ngIf="loading && ((tab === 'stream' && !streamsLoaded) || (tab === 'course' && !coursesLoaded))">
+      Loading...
+    </div>
+    <div class="state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+    <ng-container *ngIf="tab === 'stream'">
+      <div class="search-toolbar">
+        <div class="search-box static">
+          <span>Stream list</span>
+        </div>
+
+        <button class="btn confirm" type="button" (click)="showStreamInput = true">
+          + Add Stream
+        </button>
+      </div>
+
+      <div class="input-section" *ngIf="showStreamInput">
+        <div class="field">
+          <input
+            [(ngModel)]="newStreamName"
+            type="text"
+            placeholder="Enter stream name (e.g., B.Tech)"
+          />
+        </div>
+
+        <button class="btn confirm" type="button" (click)="confirmAddStream()">Add</button>
+        <button class="btn cancel" type="button" (click)="cancelStream()">Cancel</button>
+      </div>
+
+      <div class="card">
+        <div class="row header">
+          <div class="cell sno"></div>
+          <div class="cell name">Stream</div>
+          <div class="cell action">Action</div>
+        </div>
+
+        <div class="row" *ngFor="let s of streams; let i = index; trackBy: trackById">
+          <div class="cell sno">{{ i + 1 }}</div>
+          <div class="cell name">{{ s.streamName }}</div>
+          <div class="cell action">
+            <button class="icon danger" type="button" title="Delete" (click)="deleteStream(s.id)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="streams.length === 0">No streams found.</div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="tab === 'course'">
+      <div class="search-toolbar">
+        <div class="search-box static">
+          <span>Course list</span>
+        </div>
+
+        <button class="btn confirm" type="button" (click)="showCourseInput = true">
+          + Add Course
+        </button>
+      </div>
+
+      <div class="input-section" *ngIf="showCourseInput">
+        <div class="field">
+          <input
+            [(ngModel)]="newCourseName"
+            type="text"
+            placeholder="Enter course name (e.g., Civil Engineering)"
+          />
+        </div>
+
+        <button class="btn confirm" type="button" (click)="confirmAddCourse()">Add</button>
+        <button class="btn cancel" type="button" (click)="cancelCourse()">Cancel</button>
+      </div>
+
+      <div class="card">
+        <div class="row header">
+          <div class="cell sno"></div>
+          <div class="cell name">Course</div>
+          <div class="cell action">Action</div>
+        </div>
+
+        <div class="row" *ngFor="let c of courses; let i = index; trackBy: trackById">
+          <div class="cell sno">{{ i + 1 }}</div>
+          <div class="cell name">{{ c.courseName }}</div>
+          <div class="cell action">
+            <button class="icon danger" type="button" title="Delete" (click)="deleteCourse(c.id)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="courses.length === 0">No courses found.</div>
+      </div>
+    </ng-container>
+  </div>
+</div>

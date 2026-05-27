@@ -1,0 +1,354 @@
+<div class="page">
+  <div class="page-header">
+    <div class="header-row">
+      <h2>INTERVIEW MANAGEMENT</h2>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="state-box error-box">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="state-box">
+    {{ successMessage }}
+  </div>
+
+  <div class="main-wrapper" [class.panel-open]="showProfileDrawer || showFeedbackDrawer">
+    <div class="content-area">
+      <div class="toolbar" *ngIf="!currentDriveRouteId">
+        <input
+          class="search-input"
+          type="text"
+          placeholder="Search by college, status, type, date..."
+          [(ngModel)]="driveSearch"
+          (input)="onDriveSearch()"
+        />
+      </div>
+
+      <div *ngIf="initialLoadDone && filteredDrives.length === 0" class="state-box">
+        No drives found.
+      </div>
+
+      <div class="drive-grid" *ngIf="!currentDriveRouteId && filteredDrives.length > 0">
+        <div
+          class="drive-card"
+          [class.online]="(drive.driveType || '').toUpperCase() === 'ONLINE'"
+          [class.offline]="(drive.driveType || '').toUpperCase() === 'OFFLINE'"
+          *ngFor="let drive of filteredDrives; trackBy: trackDrive"
+          (click)="selectDrive(drive)"
+        >
+          <div class="left-badge">
+            {{ drive.id || '-' }}
+          </div>
+
+          <div class="card-content">
+            <div class="top-row">
+              <div class="college-text">
+                {{ drive.collegeNames?.collegeName || 'College not available' }}
+              </div>
+
+              <div
+                class="type-pill"
+                [class.offline]="(drive.driveType || '').toUpperCase() === 'OFFLINE'"
+              >
+                {{ (drive.driveType || 'NA').toString().toUpperCase() }}
+              </div>
+            </div>
+
+            <div class="status-row">
+              <span class="status-label">Status:</span>
+              <span class="status-value">{{ drive.driveStatus?.statusName || 'NA' }}</span>
+            </div>
+
+            <div class="date-row">
+              {{ drive.startDate || 'NA' }} - {{ drive.endDate || 'NA' }}
+            </div>
+
+            <div class="footer-row">
+              <div class="applied-count">Applied: {{ drive.appliedCount ?? 0 }}</div>
+              <button type="button" class="view-btn">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar students-toolbar" *ngIf="currentDriveRouteId">
+        <div class="students-summary">
+          <button
+            type="button"
+            class="drive-back-icon"
+            (click)="backToDrives()"
+            aria-label="Back to drives"
+            title="Back to drives"
+          >
+            ←
+          </button>
+
+          <div class="count-card">
+            <div class="count-number">{{ filteredStudentCards.length }}</div>
+            <div class="count-label">Students</div>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="mode-badge" *ngIf="selectedDrive || selectedDriveType">
+            Mode: {{ selectedDriveType || selectedDrive?.driveType || 'NA' }}
+            <span *ngIf="selectedDriveType === 'ONLINE'"> (only assigned students shown)</span>
+            <span *ngIf="selectedDriveType === 'OFFLINE'"> (all students shown)</span>
+          </div>
+
+          <input
+            *ngIf="selectedDrive || selectedDriveType"
+            class="search-input"
+            type="text"
+            placeholder="Search student by name, email, college, round..."
+            [(ngModel)]="studentSearch"
+            (input)="onStudentSearch()"
+          />
+        </div>
+      </div>
+
+      <div class="state-box mode-info-box" *ngIf="currentDriveRouteId && selectedDriveType === 'ONLINE'">
+        Online mode: only students assigned to you are shown.
+      </div>
+
+      <div class="state-box mode-info-box" *ngIf="currentDriveRouteId && selectedDriveType === 'OFFLINE'">
+        Offline mode: all students for the current round are shown with timeline-aware ownership.
+      </div>
+
+    
+
+      <div *ngIf="currentDriveRouteId && (selectedDrive || selectedDriveId) && loadingStudents" class="mini-loading">
+        Fetching students...
+      </div>
+
+      <div *ngIf="currentDriveRouteId && (selectedDrive || selectedDriveId) && !loadingStudents && filteredStudentCards.length === 0" class="state-box">
+        No students found for this drive.
+      </div>
+
+      <div class="drive-grid student-grid" *ngIf="currentDriveRouteId">
+        <div
+          class="drive-card student-interview-card"
+          [class.in-progress-card]="isInProgress(student)"
+          *ngFor="let student of filteredStudentCards; trackBy: trackStudent"
+        >
+          <div class="left-badge">
+            {{ student.studentId || '-' }}
+          </div>
+
+          <div class="card-content">
+            <div class="top-row">
+              <div class="college-text">
+                {{ student.studentName }}
+              </div>
+
+              <div
+                class="type-pill"
+                [class.offline]="(student.driveType || '').toUpperCase() === 'OFFLINE'"
+              >
+                {{ student.driveType }}
+              </div>
+            </div>
+
+            <div class="status-row">
+              <span class="status-label">Status:</span>
+              <span class="status-value">{{ getStudentTagText(student) }}</span>
+            </div>
+
+            <div class="date-row">
+              {{ student.collegeName || 'NA' }} | Tier {{ student.collegeTier || 'NA' }} | {{ student.roundName || 'NA' }}
+            </div>
+
+            <div class="state-note">
+              {{ getStudentStateSummary(student) }}
+            </div>
+
+            <div class="footer-row student-footer">
+              <button type="button" class="tool-btn" (click)="viewProfile(student)">
+                View Profile
+              </button>
+
+              <button
+                *ngIf="canStartInterview(student)"
+                type="button"
+                class="view-btn"
+                (click)="startInterview(student)"
+                [disabled]="startingInterview"
+              >
+                {{ startingInterview && selectedStudent?.studentId === student.studentId ? 'Starting...' : 'Start Interview' }}
+              </button>
+
+              <button
+                *ngIf="canGiveFeedback(student)"
+                type="button"
+                class="view-btn"
+                (click)="openGiveFeedback(student)"
+              >
+                Give Feedback
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-panel" *ngIf="showProfileDrawer || showFeedbackDrawer">
+      <div class="panel-top">
+        <button type="button" class="back-btn" (click)="closeDrawers()">←</button>
+        <div class="panel-title-box" *ngIf="showProfileDrawer">Student Profile</div>
+        <div class="panel-title-box" *ngIf="showFeedbackDrawer">Give Feedback</div>
+      </div>
+
+      <div class="panel-body">
+        <div *ngIf="showProfileDrawer" class="panel-section">
+          <div *ngIf="loadingProfile" class="state-box">Loading profile...</div>
+
+          <ng-container *ngIf="!loadingProfile && selectedProfile as profile">
+            <div class="profile-grid">
+              <div class="profile-item">
+                <div class="label">Name</div>
+                <div class="value">{{ fullName(profile) }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">College</div>
+                <div class="value">{{ profile.collegeName || 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Batch</div>
+                <div class="value">{{ profile.batch || 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Resume Link</div>
+                <div class="value">
+                  <a *ngIf="profile.resumeLink" [href]="profile.resumeLink" target="_blank" rel="noopener noreferrer">
+                    {{ profile.resumeLink }}
+                  </a>
+                  <span *ngIf="!profile.resumeLink">NA</span>
+                </div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Stream</div>
+                <div class="value">{{ profile.streamName || 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Course</div>
+                <div class="value">{{ profile.courseName || 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Email</div>
+                <div class="value">{{ profile.email || 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">10th Passing Year</div>
+                <div class="value">{{ profile.tenthYearOfPassing ?? 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">12th Passing Year</div>
+                <div class="value">{{ profile.twelfthYearOfPassing ?? 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">10th %</div>
+                <div class="value">{{ profile.tenthPercent ?? 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">12th %</div>
+                <div class="value">{{ profile.twelfthPercent ?? 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">Current Backlogs</div>
+                <div class="value">{{ profile.currentBacklogs ?? 'NA' }}</div>
+              </div>
+
+              <div class="profile-item">
+                <div class="label">CGPA</div>
+                <div class="value">{{ profile.cgpa ?? 'NA' }}</div>
+              </div>
+            </div>
+
+            <div class="timeline-box">
+              <div class="section-title">Interview Timeline</div>
+
+              <div class="timeline-item" *ngFor="let item of profile.interviewTimeline || []">
+                <div><strong>{{ item.roundName || 'NA' }}</strong></div>
+                <div>Interviewer: {{ item.interviewerName || 'NA' }}</div>
+                <div>Date: {{ item.date || 'NA' }}</div>
+                <div>Status: {{ item.status || 'NA' }}</div>
+                <div>Feedback: {{ item.feedback || 'NA' }}</div>
+              </div>
+
+              <div *ngIf="!profile.interviewTimeline || profile.interviewTimeline.length === 0" class="state-box">
+                No timeline data available.
+              </div>
+            </div>
+
+            <div class="action-group">
+              <button
+                *ngIf="selectedStudent && canStartInterview(selectedStudent)"
+                type="button"
+                class="view-btn"
+                (click)="startInterview(selectedStudent!)"
+              >
+                Start Interview
+              </button>
+
+              <button
+                *ngIf="selectedStudent && canGiveFeedback(selectedStudent)"
+                type="button"
+                class="view-btn"
+                (click)="openGiveFeedback(selectedStudent!)"
+              >
+                Give Feedback
+              </button>
+
+            </div>
+          </ng-container>
+        </div>
+
+        <div *ngIf="showFeedbackDrawer" class="panel-section">
+          <div class="feedback-box">
+            <label>Interview Status</label>
+            <select class="feedback-select" [(ngModel)]="feedbackForm.interviewStatusId">
+              <option *ngFor="let option of interviewStatusOptions" [ngValue]="option.id">
+                {{ option.label }}
+              </option>
+            </select>
+
+            <label>Tech skill recommendation</label>
+            <input
+              type="text"
+              [(ngModel)]="feedbackForm.techSkillsRecommendation"
+              placeholder="Enter technical skill recommendation"
+            />
+
+            <label>Feedback</label>
+            <textarea
+              rows="7"
+              [(ngModel)]="feedbackForm.feedback"
+              placeholder="Enter interview feedback"
+            ></textarea>
+
+            <button
+              type="button"
+              class="view-btn submit-btn"
+              (click)="submitFeedback()"
+              [disabled]="submittingFeedback"
+            >
+              {{ submittingFeedback ? 'Submitting...' : 'Submit Feedback' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

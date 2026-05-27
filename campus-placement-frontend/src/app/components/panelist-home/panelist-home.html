@@ -1,0 +1,29 @@
+<div class="home-container">
+  <div class="hero">
+    <h1>Panelist Home</h1>
+    <p>Manage drives and interviews smoothly in one place</p>
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card" (click)="goToPage('drivep', $event)">
+      <div class="icon">💼</div>
+      <h3>Drive Management</h3>
+      <p>View and manage drives</p>
+    </div>
+
+    <div class="card" (click)="goToInterviewManagement()">
+      <div class="icon">🧑‍💼</div>
+      <h3>Interview Management</h3>
+      <p>Open interview management for both online and offline drives</p>
+    </div>
+
+    <div class="card" (click)="goToMyInterview()">
+      <div class="icon">🗂️</div>
+      <h3>My Interview</h3>
+      <p>Manage my interview schedules and activities</p>
+    </div>
+
+  </div>  <!-- ← card-grid closes HERE, after all 3 cards -->
+
+</div>

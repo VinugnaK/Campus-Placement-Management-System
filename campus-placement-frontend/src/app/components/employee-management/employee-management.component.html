@@ -1,0 +1,349 @@
+<div class="page">
+  <div class="topbar">
+    <div class="title">Employee Management</div>
+  </div>
+
+  <div class="content-shell">
+    <div *ngIf="errorMessage" class="empty" style="color:#dc2626;">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="empty" style="color:#2e7d32;">
+      {{ successMessage }}
+    </div>
+
+    <div class="content">
+      <div class="toolbar">
+        <div class="search">
+          <span class="search-icon"></span>
+          <input
+            class="input search-input"
+            type="text"
+            placeholder="Search employee..."
+            [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()"
+          />
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="btn small" (click)="openAddPanel()">+ Add Employee</button>
+        </div>
+      </div>
+
+      <div class="role-strip in-toolbar">
+        <button class="role-chip" [class.active]="roleFilter === 'ALL'" (click)="setRoleFilter('ALL')">
+          All <span class="count">{{ counts.all }}</span>
+        </button>
+
+        <button class="role-chip" [class.active]="roleFilter === 'RECRUITER'" (click)="setRoleFilter('RECRUITER')">
+          Recruiters <span class="count">{{ counts.recruiter }}</span>
+        </button>
+
+        <button class="role-chip" [class.active]="roleFilter === 'PANNELLIST'" (click)="setRoleFilter('PANNELLIST')">
+          Panelists <span class="count">{{ counts.pannelist }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="employee-layout" [class.panel-open]="panelMode === 'view' || panelMode === 'add' || panelMode === 'edit'">
+      <div class="content board-content">
+        <div class="board">
+        <div *ngIf="listLoading" class="empty">Loading...</div>
+
+        <div *ngIf="!listLoading && pagedEmployees.length > 0" class="employee-grid">
+          <div
+            class="employee-card"
+            *ngFor="let emp of pagedEmployees; trackBy: trackById"
+            (click)="openViewPanel(emp)"
+          >
+            <div class="employee-line"></div>
+
+            <div class="employee-initials" [ngClass]="getAvatarClass(emp.employeeStatusId)">
+              {{ getInitials(emp.name) }}
+            </div>
+
+            <div class="employee-main">
+              <div class="employee-name">{{ emp.name }}</div>
+              <div class="employee-bu">{{ emp.bu || '-' }}</div>
+
+              <div class="employee-tags">
+                <span
+                  class="tag"
+                  [ngClass]="{
+                    'role-recruiter': mapRole(emp.employeeStatusId) === 'RECRUITER',
+                    'role-pannelist': mapRole(emp.employeeStatusId) === 'PANNELLIST',
+                    'role-viewer': mapRole(emp.employeeStatusId) === 'VIEWER'
+                  }"
+                >
+                  {{ getRoleName(emp.employeeStatusId) }}
+                </span>
+
+                <span class="tag level">{{ emp.level || '-' }}</span>
+              </div>
+            </div>
+
+            <div class="employee-actions">
+              <button class="icon-btn" (click)="openEditPanel(emp, $event)">✎</button>
+              <button class="icon-btn" (click)="removeEmployee(emp, $event)">🗑️</button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!listLoading && pagedEmployees.length === 0" class="empty">
+          No employees found.
+        </div>
+      </div>
+      </div>
+
+      <div class="sidepanel" *ngIf="panelMode === 'view'">
+      <div class="side-top">
+        <button class="backbtn" (click)="closePanel()">≪</button>
+      </div>
+
+      <div class="side-card" *ngIf="selectedEmployeeDetail">
+        <div class="side-card-title view-card-title">
+          <div class="side-profile">
+            <div
+              class="side-avatar"
+              [ngClass]="getAvatarClass(getStatusIdByDesignation(selectedEmployeeDetail.designation))"
+            >
+              {{ getInitials(selectedEmployeeDetail.name) }}
+            </div>
+
+            <div class="side-text">
+              <div class="side-name">{{ selectedEmployeeDetail.name }}</div>
+              <div class="side-sub">{{ selectedEmployeeDetail.bu }}</div>
+
+              <div class="side-tag-row">
+                <span
+                  class="tag"
+                  [ngClass]="{
+                    'role-recruiter': selectedEmployeeDetail.designation?.toLowerCase() === 'recruiter',
+                    'role-pannelist': selectedEmployeeDetail.designation?.toLowerCase() === 'pannelist' || selectedEmployeeDetail.designation?.toLowerCase() === 'panelist',
+                    'role-viewer': selectedEmployeeDetail.designation?.toLowerCase() === 'viewer'
+                  }"
+                >
+                  {{ formatRoleLabel(selectedEmployeeDetail.designation) }}
+                </span>
+
+                <span class="tag level">{{ selectedEmployeeDetail.level }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-stats">
+            <div class="stat">
+              <div class="stat-label">Interviews</div>
+              <div class="stat-value">{{ selectedEmployeeDetail.interviewCount }}</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-label">Drives</div>
+              <div class="stat-value">{{ selectedEmployeeDetail.driveCount }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-body">
+        <div *ngIf="detailLoading" class="empty">Loading employee details...</div>
+
+        <ng-container *ngIf="!detailLoading && selectedEmployeeDetail">
+          <div class="tab-row">
+            <button class="tab-btn" [class.active]="detailTab === 'overview'" (click)="switchTab('overview')">
+              Overview
+            </button>
+          </div>
+
+          <ng-container *ngIf="detailTab === 'overview'">
+            <div class="info-box">
+              <div class="info-label">Email</div>
+              <div class="info-value">{{ selectedEmployeeDetail.overviewTab?.email || '-' }}</div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-label">Phone Number</div>
+              <div class="info-value">{{ selectedEmployeeDetail.overviewTab?.phoneNumber || '-' }}</div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-label">Gender</div>
+              <div class="info-value">{{ selectedEmployeeDetail.overviewTab?.gender || '-' }}</div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-label">BU</div>
+              <div class="info-value">{{ selectedEmployeeDetail.bu || '-' }}</div>
+            </div>
+
+            <div class="info-box">
+              <div class="info-label">Level</div>
+              <div class="info-value">{{ selectedEmployeeDetail.level || '-' }}</div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div class="side-footer" *ngIf="!detailLoading && selectedEmployeeDetail">
+        <button
+          class="btn ghost"
+          (click)="openEditPanel({
+            id: selectedEmployeeDetail.id,
+            name: selectedEmployeeDetail.name,
+            bu: selectedEmployeeDetail.bu,
+            level: selectedEmployeeDetail.level,
+            employeeStatusId: getStatusIdByDesignation(selectedEmployeeDetail.designation)
+          })"
+        >
+          Edit
+        </button>
+
+        <button class="btn cancel" (click)="removeSelectedEmployee()">Remove</button>
+      </div>
+      </div>
+
+      <div class="sidepanel" *ngIf="panelMode === 'add' || panelMode === 'edit'">
+      <div class="side-top">
+        <button class="backbtn" (click)="closePanel()">≪</button>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-title form-card-title">
+          <div class="form-panel-title">
+            {{ panelMode === 'add' ? 'ADD NEW EMPLOYEE' : 'EDIT EMPLOYEE' }}
+          </div>
+        </div>
+      </div>
+
+      <form
+        *ngIf="!detailLoading"
+        class="side-form"
+        #employeeForm="ngForm"
+        (ngSubmit)="saveEmployee(employeeForm)"
+      >
+        <div class="side-body form-body">
+          <div class="form-grid">
+            <label>Name</label>
+            <input class="input soft" type="text" name="name" [(ngModel)]="formModel.name" required />
+
+            <label>Gender</label>
+            <select class="input soft" name="gender" [(ngModel)]="formModel.gender" required>
+              <option value="">Select gender</option>
+              <option value="M">M</option>
+              <option value="F">F</option>
+              <option value="O">O</option>
+            </select>
+
+            <label>Email</label>
+            <input
+              class="input soft"
+              type="email"
+              name="email"
+              [(ngModel)]="formModel.email"
+              #emailModel="ngModel"
+              required
+              email
+              (blur)="normalizeEmailInput()"
+            />
+            <div class="form-note" style="color:#dc2626;" *ngIf="emailModel.touched && emailModel.errors?.['required']">
+              Email is required.
+            </div>
+            <div class="form-note" style="color:#dc2626;" *ngIf="emailModel.touched && !emailModel.errors?.['required'] && emailModel.errors?.['email']">
+              Enter a valid email address.
+            </div>
+
+            <label>Phone Number</label>
+            <input
+              class="input soft"
+              type="text"
+              name="phoneNumber"
+              [(ngModel)]="formModel.phoneNumber"
+              #phoneModel="ngModel"
+              required
+              pattern="[0-9]{10}"
+              maxlength="10"
+              inputmode="numeric"
+              (input)="normalizePhoneInput()"
+            />
+            <div class="form-note" style="color:#dc2626;" *ngIf="phoneModel.touched && phoneModel.errors?.['required']">
+              Phone number is required.
+            </div>
+            <div class="form-note" style="color:#dc2626;" *ngIf="phoneModel.touched && !phoneModel.errors?.['required'] && phoneModel.errors?.['pattern']">
+              Enter a valid 10-digit phone number.
+            </div>
+
+            <ng-container *ngIf="panelMode === 'edit'; else addPasswordInfo">
+              <label>Password</label>
+              <div>
+                <input
+                  class="input soft"
+                  [type]="showPassword ? 'text' : 'password'"
+                  name="password"
+                  [(ngModel)]="formModel.password"
+                  placeholder="Enter new password to change"
+                />
+                <div class="form-note">
+                  Leave blank if you do not want to change the password
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-template #addPasswordInfo>
+              <label>Login Credentials</label>
+              <div class="form-note">
+                A temporary password will be generated automatically and sent to the employee's email.
+              </div>
+            </ng-template>
+
+            <label>Level</label>
+            <input class="input soft" type="text" name="level" [(ngModel)]="formModel.level" required />
+
+            <label>BU</label>
+            <input class="input soft" type="text" name="bu" [(ngModel)]="formModel.bu" required />
+
+            <label>Role</label>
+            <select class="input soft" name="employeeStatusId" [(ngModel)]="formModel.employeeStatusId" required>
+              <option [ngValue]="undefined">Select role</option>
+              <option *ngFor="let status of employeeStatuses" [ngValue]="status.id">
+                {{ status.designation }}
+              </option>
+            </select>
+
+            <div *ngIf="shouldShowPannelistType()">
+              <label>Panelist Type</label>
+              <input
+                class="input soft"
+                type="text"
+                name="pannelistType"
+                [(ngModel)]="formModel.pannelistType"
+                placeholder="Technical / HR / Functional"
+              />
+              <div class="form-note">(if panelist)</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;" *ngIf="panelMode === 'edit'">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" [(ngModel)]="showPassword" name="showPassword" />
+              Show Password
+            </label>
+          </div>
+        </div>
+
+        <div class="side-footer">
+          <button class="btn cancel" type="button" (click)="closePanel()" [disabled]="saveLoading">
+            Cancel
+          </button>
+          <button class="btn confirm" type="submit" [disabled]="saveLoading">
+            {{ saveLoading ? 'Saving...' : 'Save' }}
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="detailLoading" class="side-body">
+        <div class="empty">Loading employee...</div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>

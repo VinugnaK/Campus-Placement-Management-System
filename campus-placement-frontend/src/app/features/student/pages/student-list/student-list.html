@@ -1,0 +1,79 @@
+<div class="student-page">
+
+  <div class="topbar">
+    <div class="title">STUDENT MANAGEMENT</div>
+
+    <div class="user">
+      <div class="avatar">👤</div>
+      <div class="meta">
+        <div class="name">Admin</div>
+        <div class="role">Management</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        placeholder="Search students by name or email"
+        [(ngModel)]="filter.search"
+        (input)="applyFilter()"
+      />
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" (click)="toggleFilters()">Filters</button>
+      <button class="btn ghost" (click)="exportStudents()">Export</button>
+      <button class="btn ghost" (click)="importStudents()">Import</button>
+      <button class="btn primary" (click)="addStudent()">+ Add Student</button>
+    </div>
+  </div>
+
+  <div class="filters" *ngIf="showFilters">
+    <input type="text" placeholder="College" [(ngModel)]="filter.college" (input)="applyFilter()" />
+    <input type="text" placeholder="Stream" [(ngModel)]="filter.stream" (input)="applyFilter()" />
+    <input type="text" placeholder="Batch (e.g. 2023-27)" [(ngModel)]="filter.batch" (input)="applyFilter()" />
+
+    <input type="number" step="0.1" placeholder="Min CGPA" [(ngModel)]="filter.minCgpa" (input)="applyFilter()" />
+    <input type="number" step="0.1" placeholder="Max CGPA" [(ngModel)]="filter.maxCgpa" (input)="applyFilter()" />
+
+    <button class="btn danger" (click)="clearFilters()">Clear</button>
+  </div>
+
+  <div class="state" *ngIf="loading">Loading students...</div>
+  <div class="state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+  <div class="list" *ngIf="!loading && !errorMessage">
+
+    <div class="student-row" *ngFor="let s of filteredStudents">
+      <div class="left">
+        <div class="initials">{{ getInitialsFromStudent(s) }}</div>
+        <div class="info">
+          <div class="name">{{ getFullName(s) }}</div>
+          <div class="sub">
+            {{ getCollegeName(s) || 'N/A' }} • {{ getStreamName(s) || 'N/A' }}
+            <span *ngIf="s.cgpa !== null && s.cgpa !== undefined"> • CGPA: {{ s.cgpa }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="pill">{{ s.batch || 'N/A' }}</div>
+
+        <div class="row-actions">
+          <button class="mini" (click)="viewStudent(s.id)">View</button>
+          <button class="mini" (click)="editStudent(s.id)">Edit</button>
+          <button class="mini danger" (click)="deleteStudent(s.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="filteredStudents.length === 0">
+      No students found
+    </div>
+
+  </div>
+
+</div>
